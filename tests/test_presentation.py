@@ -5,7 +5,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = {'devops': 8, 'docker-intro': 21, 'docker-practice': 21,
-            'github': 23, 'jenkins': 15, 'kubernetes': 29, 'linux': 28, 'server-client': 16}
+            'github': 23, 'jenkins': 15, 'kubernetes': 31, 'linux': 28, 'server-client': 16}
 
 
 class Page(HTMLParser):

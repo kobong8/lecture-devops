@@ -741,38 +741,54 @@
       "course": "kubernetes",
       "courseTitle": "Kubernetes 기초",
       "number": 5,
-      "title": "같은 웹 서비스, 세 가지 배치 구조",
-      "text": "04 — 같은 웹 서비스, 세 가지 배치 구조 ⎈ 같은 웹 서비스, 세 가지 배치 구조 같은 웹 이미지로 복제본 두 개를 실행한 모습입니다. 서버 A가 꺼진 뒤 각 도구가 어떻게 대응하는지 비교해 보세요. Docker Compose docker compose up 서버 A 컨테이너 ① · ② 서버 B 관리 대상 밖 A가 꺼지면 두 개가 모두 멈춥니다. B에서 실행하려면 별도의 조치가 필요합니다. Docker Swarm Manager 서버 A 태스크 ① 서버 B 태스크 ② Manager가 서비스의 복제본 수를 맞추기 위해 B에 새 태스크를 배치합니다. 태스크 하나가 컨테이너 하나를 실행합니다. Kubernetes Control Plane 서버 A Pod ① 서버 B Pod ② Deployment가 관리하는 복제본이 부족해지면 대체 Pod가 생성되고 스케줄러가 B를 선택합니다. Pod는 컨테이너를 담는 배치 단위입니다. 관리 시스템은 정상이고 B에는 두 개를 실행할 자원이 있다고 가정합니다. Compose는 A에 연결해 실행하며, Swarm과 Kubernetes의 초기 배치는 설정과 자원 상황에 따라 달라집니다.",
+      "title": "쇼핑몰이 성장한다면?",
+      "text": "04 — 쇼핑몰이 성장한다면? ⎈ 쇼핑몰이 성장한다면? 같은 쇼핑몰이라도 운영할 때 고민하는 문제는 달라집니다. 아래 숫자는 가상의 동시 접속자 수입니다. 개점 첫날 · 50명 Docker Compose 서버 1대 웹 화면 · 주문 처리 · 데이터베이스 혼자 운영하는 가게입니다. 상품 화면부터 주문 저장까지 필요한 프로그램을 명령 한 줄로 함께 실행합니다. 이 서버가 꺼지면 가게도 문을 닫습니다. 주문 증가 · 500명 Docker Swarm · 관리 서버 1대 작업 서버 A 웹 · 주문 작업 서버 B 웹 · 주문 두 서버가 요청을 나눠 받습니다. A가 꺼지면 관리 서버가 B에 프로그램을 다시 띄웁니다. B에 여유 공간과 처리 능력이 있어야 합니다. 할인 행사 · 1,000 → 10,000명 Kubernetes · 작업 서버 5대 평소 웹 2개 행사 중 웹 6개 상품 조회가 몰리면 CPU 사용률에 따라 웹 프로그램만 더 띄우도록 설정합니다. 행사가 끝나면 다시 줄입니다. 여기서 늘어난 것은 프로그램 수입니다. 두 번째와 세 번째 예시는 주문 데이터를 별도 데이터베이스에 저장합니다. 세 도구를 순서대로 도입할 필요는 없습니다.",
       "url": "lecture_note/kubernetes.html#slide-5"
     },
     {
       "course": "kubernetes",
       "courseTitle": "Kubernetes 기초",
       "number": 6,
-      "title": "Docker Compose vs Docker Swarm vs Kubernetes",
-      "text": "05 — Docker Compose vs Docker Swarm vs Kubernetes ⎈ Docker Compose vs Docker Swarm vs Kubernetes 비교 항목 Docker Compose Docker Swarm Kubernetes (K8s) 관리 범위 Docker 호스트 한 대 Docker Engine의 Swarm 모드로 구성한 클러스터 단일 또는 다중 노드 클러스터 설정 파일 compose.yaml 스택용 Compose 파일(기존 v3 형식) 리소스 매니페스트(YAML 등) 배포 명령 docker compose up -d docker stack deploy -c stack.yml web kubectl apply -f web.yaml 수동 확장 up --scale web=3 서비스 복제본 수 변경 Deployment 복제본 수 변경 부하 기반 확장 외부 도구 필요 외부 도구 필요 HPA로 조절(지표 수집 필요) 호스트 장애 다른 서버로 자동 재배치하지 않음 대체 태스크 배치 컨트롤러가 대체 Pod 생성 요청 분산 별도 프록시 등 구성 라우팅 메시 등 제공 Service로 여러 Pod에 분산 순차 업데이트 별도 절차 필요 서비스 업데이트 정책 Deployment의 RollingUpdate 초기 구성 간단함 클러스터 구성 필요 상대적으로 복잡함 활용 예 개발 환경, 단일 서버 운영 Docker 기반 다중 서버 운영 서비스별 확장·배포 정책이 필요한 환경 한 서버에서 여러 서비스를 함께 실행하면 충분할 때는 Compose가 간편합니다. 서버 장애에도 복제본 수를 유지하려면 Swarm이나 Kubernetes를 고려하세요. Kubernetes의 HPA는 CPU 사용률 같은 지표에 따라 목표 복제본 수까지 바꿉니다.",
+      "title": "어떤 기술을 선택해야 할까?",
+      "text": "05 — 어떤 기술을 선택해야 할까? ⎈ 어떤 기술을 선택해야 할까? 먼저 우리 팀이 자동으로 처리하고 싶은 일 을 고르세요. 인원과 서버 대수는 이해를 돕기 위한 가상 사례입니다. 비교 항목 Docker Compose Docker Swarm Kubernetes (K8s) 운영 목표 한 번에 여러 프로그램 실행 서버가 꺼져도 다른 서버에서 복구 서비스별로 확장과 배포를 자동화 프로젝트 예시 소규모 개인 쇼핑몰 중규모 온라인 매장 중·대규모 쇼핑 플랫폼 동시 접속 예시 10~100명 100~1,000명 1,000~수만 명 서버 구성 예시 1대 관리 1대 + 작업 2대 작업 5대 이상 + 별도 관리 시스템 운영 인력 예시 개발자 한 명 소규모 개발팀 개발팀과 인프라 운영팀 설치와 학습 한 컴퓨터에서 시작하기 쉬움 서버를 묶고 역할을 나누는 방법을 배움 배포, 네트워크, 권한 등 배울 항목이 많음 비용을 좌우하는 것 서버 한 대의 사양 서버 수와 복구용 여유 자원 사용 자원과 관리 서비스 요금 접속자 수만으로 서버 대수를 정할 수 없습니다. 100명이 동시에 결제할 때가 1,000명이 상품 설명을 읽을 때보다 바쁠 수 있습니다. 실제 요청을 흉내 내며 응답 시간을 측정하세요. 연습할 때는 세 도구 모두 컴퓨터 한 대로 시작할 수 있습니다.",
       "url": "lecture_note/kubernetes.html#slide-6"
     },
     {
       "course": "kubernetes",
       "courseTitle": "Kubernetes 기초",
       "number": 7,
-      "title": "Docker와 Kubernetes의 관계",
-      "text": "03 — Docker와 Kubernetes의 관계 ⎈ Docker와 Kubernetes의 관계 역할의 차이 Docker와 Kubernetes는 함께 사용되지만, 각각 다른 역할 을 수행합니다. 구분 Docker Kubernetes 주요 역할 컨테이너 생성 및 실행 컨테이너 오케스트레이션 범위 단일 호스트 클러스터 전체 자동화 제한적 완전 자동화 스케일링 수동 자동 복구 수동 자동 (Self-healing) 연동 프로세스 개발 단계: Dockerfile 작성 및 로컬에서 테스트 이미지 저장: Container Registry(Docker Hub, ECR, GCR 등)에 푸시 Kubernetes 배포: Deployment YAML에서 이미지 경로 지정 컨테이너 실행: Kubernetes가 컨테이너 런타임을 통해 실행 💡 Container Runtime Interface (CRI) Kubernetes는 Docker뿐만 아니라 containerd, CRI-O 등 다양한 컨테이너 런타임을 지원합니다. Docker로 빌드한 이미지는 여전히 사용할 수 있습니다.",
+      "title": "서버가 고장 나면 어떻게 될까?",
+      "text": "06 — 서버가 고장 나면 어떻게 될까? ⎈ 서버가 고장 나면 어떻게 될까? 쇼핑몰 화면이 멈췄습니다. 웹 프로그램만 종료됐을 때 와 컴퓨터 전원이 꺼졌을 때 의 차이를 살펴보세요. 비교 항목 Docker Compose Docker Swarm Kubernetes (K8s) 프로그램 하나가 종료되면? 재시작 설정에 따라 다시 실행 필요한 수만큼 다시 실행 설정에 따라 컨테이너를 재시작 서버 한 대가 꺼지면? 운영자가 다른 서버에서 실행 다른 서버에 자동으로 다시 배치 다른 서버에 대체 프로그램 배치 주문이 몰리면? 운영자가 실행 개수를 늘림 운영자가 목표 개수를 늘림 설정하면 CPU 사용률 등에 따라 자동으로 늘림 행사가 끝나면? 직접 줄임 직접 줄임 같은 설정으로 자동 축소 가능 요청을 나누려면? 요청을 전달할 프로그램을 따로 구성 내장 기능으로 여러 복제본에 분산 Service를 설정해 여러 복제본에 분산 새 버전을 배포하면? 중단을 피하려면 별도 구성 필요 조금씩 교체하도록 설정 가능 새 버전이 준비되면 기존 버전을 순차 교체 자동 복구에는 정상적인 관리 시스템과 여유 자원이 필요합니다. 순차 교체 중에도 주문을 받으려면 여러 복제본을 두고 새 버전이 요청을 받을 준비가 됐는지 확인해야 합니다.",
       "url": "lecture_note/kubernetes.html#slide-7"
     },
     {
       "course": "kubernetes",
       "courseTitle": "Kubernetes 기초",
       "number": 8,
-      "title": "Image · Container · Pod 비교",
-      "text": "04 — Image · Container · Pod 비교 ⎈ Image · Container · Pod 비교 Image 는 실행에 필요한 패키지, Container 는 그 이미지로 만든 실행 인스턴스, Pod 는 Kubernetes가 컨테이너를 묶어 배치하는 최소 단위입니다. 구분 Image (이미지) Container (컨테이너) Pod (파드) 무엇인가? 앱 코드·라이브러리·실행 설정을 담은 읽기 전용 템플릿 이미지를 바탕으로 생성한 격리된 실행 환경 하나 이상의 컨테이너를 담는 Kubernetes 리소스 실행과 상태 자체적으로 실행되지 않는 배포 산출물 프로세스를 실행하며, 중지·종료 상태도 존재 컨테이너를 같은 노드에 함께 배치하는 단위 관계 이미지 하나로 여러 컨테이너 생성 가능 각 컨테이너는 사용할 이미지를 지정 보통 앱 컨테이너 하나, 필요하면 보조 컨테이너도 포함 예시 fastapi-app:v1 Python·FastAPI·앱 코드를 담아 빌드한 이미지 이미지로 생성하고 Uvicorn으로 FastAPI 앱을 실행한 컨테이너 FastAPI 앱 컨테이너를 담은 api-1 Pod 같은 이미지로 Pod 두 개를 실행하면? Image: fastapi-app:v1 (Python + FastAPI + 앱 코드) ├─ 이미지로 생성 → Pod api-1 [ FastAPI Container A ] └─ 이미지로 생성 → Pod api-2 [ FastAPI Container B ] 같은 이미지를 사용해도 각 컨테이너에서 FastAPI 앱이 별도로 실행됩니다. Kubernetes에서는 Pod 수를 늘려 앱의 실행 인스턴스를 확장합니다. 💡 Pod 안에서 공유하는 것 같은 Pod의 컨테이너는 IP와 포트 공간을 공유 하고 localhost 로 통신합니다. Pod에 정의한 볼륨을 각 컨테이너에 마운트하면 파일도 공유할 수 있습니다. 컨테이너마다 자체 파일시스템이 있으므로 Pod에 함께 넣는 것만으로 모든 파일이 공유되지는 않습니다.",
+      "title": "Docker Compose vs Docker Swarm vs Kubernetes",
+      "text": "07 — Docker Compose vs Docker Swarm vs Kubernetes ⎈ Docker Compose vs Docker Swarm vs Kubernetes 웹 프로그램 두 개를 유지한다면? 앞에서 본 사례를 설정 파일과 명령어에 연결해 봅시다. 비교 항목 Docker Compose Docker Swarm Kubernetes (K8s) 한 문장으로 기억하기 한 서버에서 함께 실행 여러 서버에 나눠 실행하고 복구 배치와 복구에 더해 부하에 맞춰 확장 가능 무엇을 두 개 띄울까? 웹 컨테이너 두 개 컨테이너를 하나씩 실행하는 작업(Task) 두 개 컨테이너를 묶는 단위인 Pod 두 개 어디에 적을까? compose.yaml Swarm용 stack.yml 배포 설정을 담은 web.yaml 어떻게 실행할까? docker compose up -d docker stack deploy -c stack.yml shop kubectl apply -f web.yaml 목표 개수는 누가 바꿀까? 운영자 운영자 운영자 또는 자동 확장 기능(HPA) 명령은 각각 설정 파일에 웹 복제본 두 개를 지정한 예입니다. HPA는 CPU 사용률 같은 측정값을 보고 Pod의 목표 개수를 바꿉니다. 사용하려면 지표를 수집하고 확장 기준을 설정해야 합니다.",
       "url": "lecture_note/kubernetes.html#slide-8"
     },
     {
       "course": "kubernetes",
       "courseTitle": "Kubernetes 기초",
       "number": 9,
+      "title": "Docker와 Kubernetes의 관계",
+      "text": "03 — Docker와 Kubernetes의 관계 ⎈ Docker와 Kubernetes의 관계 역할의 차이 Docker와 Kubernetes는 함께 사용되지만, 각각 다른 역할 을 수행합니다. 구분 Docker Kubernetes 주요 역할 컨테이너 생성 및 실행 컨테이너 오케스트레이션 범위 단일 호스트 클러스터 전체 자동화 제한적 완전 자동화 스케일링 수동 자동 복구 수동 자동 (Self-healing) 연동 프로세스 개발 단계: Dockerfile 작성 및 로컬에서 테스트 이미지 저장: Container Registry(Docker Hub, ECR, GCR 등)에 푸시 Kubernetes 배포: Deployment YAML에서 이미지 경로 지정 컨테이너 실행: Kubernetes가 컨테이너 런타임을 통해 실행 💡 Container Runtime Interface (CRI) Kubernetes는 Docker뿐만 아니라 containerd, CRI-O 등 다양한 컨테이너 런타임을 지원합니다. Docker로 빌드한 이미지는 여전히 사용할 수 있습니다.",
+      "url": "lecture_note/kubernetes.html#slide-9"
+    },
+    {
+      "course": "kubernetes",
+      "courseTitle": "Kubernetes 기초",
+      "number": 10,
+      "title": "Image · Container · Pod 비교",
+      "text": "04 — Image · Container · Pod 비교 ⎈ Image · Container · Pod 비교 Image 는 실행에 필요한 패키지, Container 는 그 이미지로 만든 실행 인스턴스, Pod 는 Kubernetes가 컨테이너를 묶어 배치하는 최소 단위입니다. 구분 Image (이미지) Container (컨테이너) Pod (파드) 무엇인가? 앱 코드·라이브러리·실행 설정을 담은 읽기 전용 템플릿 이미지를 바탕으로 생성한 격리된 실행 환경 하나 이상의 컨테이너를 담는 Kubernetes 리소스 실행과 상태 자체적으로 실행되지 않는 배포 산출물 프로세스를 실행하며, 중지·종료 상태도 존재 컨테이너를 같은 노드에 함께 배치하는 단위 관계 이미지 하나로 여러 컨테이너 생성 가능 각 컨테이너는 사용할 이미지를 지정 보통 앱 컨테이너 하나, 필요하면 보조 컨테이너도 포함 예시 fastapi-app:v1 Python·FastAPI·앱 코드를 담아 빌드한 이미지 이미지로 생성하고 Uvicorn으로 FastAPI 앱을 실행한 컨테이너 FastAPI 앱 컨테이너를 담은 api-1 Pod 같은 이미지로 Pod 두 개를 실행하면? Image: fastapi-app:v1 (Python + FastAPI + 앱 코드) ├─ 이미지로 생성 → Pod api-1 [ FastAPI Container A ] └─ 이미지로 생성 → Pod api-2 [ FastAPI Container B ] 같은 이미지를 사용해도 각 컨테이너에서 FastAPI 앱이 별도로 실행됩니다. Kubernetes에서는 Pod 수를 늘려 앱의 실행 인스턴스를 확장합니다. 💡 Pod 안에서 공유하는 것 같은 Pod의 컨테이너는 IP와 포트 공간을 공유 하고 localhost 로 통신합니다. Pod에 정의한 볼륨을 각 컨테이너에 마운트하면 파일도 공유할 수 있습니다. 컨테이너마다 자체 파일시스템이 있으므로 Pod에 함께 넣는 것만으로 모든 파일이 공유되지는 않습니다.",
+      "url": "lecture_note/kubernetes.html#slide-10"
+    },
+    {
+      "course": "kubernetes",
+      "courseTitle": "Kubernetes 기초",
+      "number": 11,
       "title": "쿠버네티스 오브젝트",
       "text": "05 — 쿠버네티스 오브젝트 ⎈ 원하는 상태를 오브젝트로 표현하기 “쿠버네티스에서는 모든 것이 오브젝트다”는 입문용 표현입니다. 정확하게는 주요 관리 대상을 Kubernetes API 오브젝트로 표현 합니다. YAML은 이 오브젝트를 만들거나 변경할 때 사용하는 선언 파일(매니페스트)의 한 형식입니다. 왜 필요할까요? 매번 서버에 명령을 내리는 대신 원하는 상태를 기록하면, 시스템이 실제 상태와 비교하며 차이를 줄일 수 있습니다. 오브젝트 표현하는 대상 범위 Pod 함께 배치되는 하나 이상의 컨테이너와 실행 설정 네임스페이스 Deployment Pod 복제본 수와 업데이트 방식 네임스페이스 Service Pod 집합에 접근할 네트워크 엔드포인트 네임스페이스 PV 클러스터에서 사용할 실제 스토리지와 연결 정보 클러스터 전체 PVC 애플리케이션에 필요한 스토리지 요청 네임스페이스 컨테이너 자체를 독립적인 Kubernetes API 오브젝트로 생성하지는 않습니다. 일반적인 앱 컨테이너 설정은 Pod의 spec.containers 에 작성합니다. YAML에서 읽어야 할 다섯 가지 필드 의미 예시 apiVersion 사용할 API 그룹·버전 Deployment는 apps/v1 , Pod는 v1 kind 오브젝트의 종류 Deployment metadata 이름·네임스페이스·레이블 등 식별 정보 name: demo-web spec 사용자가 선언한 원하는 상태 replicas: 2 status 시스템이 관측하고 갱신한 현재 상태 readyReplicas: 1 여기서 다루는 Pod·Deployment·PV·PVC 등은 spec/status를 사용합니다. 모든 종류가 동일한 필드 구조를 갖는 것은 아닙니다. status는 보통 적용할 YAML에 직접 작성하지 않고 조회 결과에서 확인 합니다. 예시: 웹 서버 Pod 두 개를 유지하고 싶다면? Deployment YAML 예시 펼치기 apiVersion: apps/v1 kind: Deployment metadata: name: demo-web namespace: default spec: replicas: 2 selector: matchLabels: app: demo-web template: metadata: labels: app: demo-web spec: containers: - name: web image: nginx:1.28 # 환경: 이 이미지를 가져올 수 있어야 함 선언 · spec Pod 두 개를 원합니다. 관측 · status 현재 준비된 Pod는 한 개입니다. 차이 확인·조정 관련 컨트롤러가 상태를 비교하고 필요한 조치를 수행합니다. 다시 관측 ↺ 두 개가 준비됐는지 확인하고 계속 반복합니다. 예를 들어 관리 중인 Pod가 삭제되면 Deployment·ReplicaSet 컨트롤러가 함께 동작해 대체 Pod를 만듭니다. 단순히 준비되지 않은 Pod가 있다고 무조건 복제본을 늘리는 것은 아니며, 자원·이미지 등의 문제로 원하는 상태에 도달하지 못할 수도 있습니다. 📌 핵심 정리 오브젝트에 원하는 상태를 선언 하면 컨트롤러와 관련 구성요소가 실제 상태를 관찰하며 맞춰 갑니다. 다음에는 스토리지 요청을 표현하는 PV와 PVC를 살펴봅니다. 공식 문서: Kubernetes 오브젝트와 spec/status · 컨트롤러",
       "url": "lecture_note/kubernetes.html#k8s-objects"
@@ -780,7 +796,7 @@
     {
       "course": "kubernetes",
       "courseTitle": "Kubernetes 기초",
-      "number": 10,
+      "number": 12,
       "title": "PV와 PVC",
       "text": "06 — PV와 PVC 💾 실제 스토리지와 사용 요청 분리하기 PV(PersistentVolume) 는 실제 스토리지와 연결 정보를 나타내는 클러스터 범위의 오브젝트 입니다. PVC(PersistentVolumeClaim) 는 필요한 용량·접근 방식 등을 요청하는 네임스페이스 범위의 오브젝트 입니다. 왜 필요할까요? 컨테이너의 쓰기 가능 계층에만 저장한 파일은 컨테이너가 교체되면 유지되지 않습니다. 앱의 실행 수명과 별도로 데이터를 보관하고, 스토리지의 구현과 사용 요청을 분리하기 위해 PV/PVC를 사용합니다. Pod · storage-demo 같은 네임스페이스의 PVC 이름 demo-data 를 참조합니다. PVC · demo-data 조건에 맞는 PV 하나와 바인딩됩니다. PV · 클러스터 범위 디스크·파일 공유 등의 실제 스토리지에 대한 정보를 가집니다. 실제 스토리지 컨테이너의 /data 에 마운트되어 파일을 보관합니다. 도식의 화살표는 참조·연결 관계 입니다. 데이터가 PVC API 오브젝트를 통과한다는 뜻은 아닙니다. Pod는 디스크 종류·장치 ID 등의 세부 구현을 직접 지정하지 않아도 되지만, claimName , 볼륨 이름, mountPath 는 설정해야 합니다. 접근 방식은 스토리지가 지원해야 합니다 방식 의미 알아둘 점 ReadWriteOnce · RWO 한 노드에서 읽기·쓰기 같은 노드의 여러 Pod가 사용할 수 있어 “Pod 하나만”이라는 뜻은 아님 ReadWriteMany · RWX 여러 노드에서 읽기·쓰기 이를 지원하는 파일 스토리지·드라이버가 필요 최소 예제: 1Gi 요청을 /data에 연결하기 기존 실습 환경 중 단일 노드 Minikube의 Linux 컨테이너 를 기준으로 합니다. 실행 중인 클러스터에서 standard StorageClass와 provisioner가 준비되어 있는지 먼저 확인합니다. 생성 원리는 뒤의 동적 프로비저닝 슬라이드에서 설명합니다. kubectl config current-context kubectl get storageclass minikube addons list 환경 의존 항목: standard 이름, 지원 용량·접근 방식, 이미지 다운로드 권한. Minikube의 storage-provisioner · default-storageclass 상태를 확인하세요. kind·Docker Desktop·사내 클러스터에서는 출력된 StorageClass 이름과 관리자 정책에 맞게 변경합니다. PVC와 Pod YAML · storage-demo.yaml로 저장 apiVersion: v1 kind: PersistentVolumeClaim metadata: name: demo-data namespace: default spec: storageClassName: standard # 환경 의존: 실제 StorageClass 이름 accessModes: - ReadWriteOnce resources: requests: storage: 1Gi --- apiVersion: v1 kind: Pod metadata: name: storage-demo namespace: default spec: containers: - name: app image: busybox:1.37 # 환경 의존: 이미지 다운로드 필요 command: [\"sh\", \"-c\", \"sleep 3600\"] volumeMounts: - name: data mountPath: /data volumes: - name: data persistentVolumeClaim: claimName: demo-data kubectl apply -f storage-demo.yaml kubectl get pvc demo-data -n default kubectl wait --for=condition=Ready pod/storage-demo -n default --timeout=120s kubectl exec -n default storage-demo -- sh -c 'echo hello > /data/hello.txt' kubectl exec -n default storage-demo -- cat /data/hello.txt PVC가 Bound , Pod가 준비 상태이면 파일 쓰기·읽기를 확인할 수 있습니다. 대기 시간이 초과되면 kubectl describe pvc demo-data -n default 와 kubectl describe pod storage-demo -n default 의 이벤트에서 원인을 확인합니다. Pod 삭제와 PVC 삭제는 다릅니다 삭제 대상 이 예제의 동작 Pod만 삭제 별도로 만든 PVC와 PV는 유지됩니다. 새 Pod가 같은 PVC를 마운트하면 저장된 파일을 다시 사용할 수 있습니다. PVC 삭제 연결된 PV와 스토리지의 후속 처리는 Reclaim Policy에 따라 달라집니다. Pod가 PVC를 사용하는 동안에는 삭제 요청을 해도 보호 장치 때문에 PVC 제거가 지연될 수 있습니다. 영구 볼륨도 백업은 아니며, 로컬 실습 클러스터·디스크 자체를 삭제하거나 잃으면 데이터가 손실될 수 있습니다. 📌 핵심 정리 Pod → PVC 참조 → PV 바인딩 → 실제 스토리지 의 관계를 기억하세요. Pod를 삭제했다고 영구 데이터가 바로 삭제되는 것은 아닙니다. 공식 문서: PV·PVC와 사용 중인 스토리지 보호 · Minikube 영구 스토리지",
       "url": "lecture_note/kubernetes.html#k8s-pv-pvc"
@@ -788,7 +804,7 @@
     {
       "course": "kubernetes",
       "courseTitle": "Kubernetes 기초",
-      "number": 11,
+      "number": 13,
       "title": "Reclaim Policy",
       "text": "07 — Reclaim Policy 🗃️ PVC 삭제 이후의 처리 정책 Reclaim Policy 는 PVC가 삭제되어 PV가 해제됐을 때 PV와 실제 스토리지를 어떻게 처리할지 정하는 정책입니다. 단순히 “사용이 끝난 볼륨의 초기화 설정”이라는 뜻은 아닙니다. 왜 필요할까요? 더 이상 쓰지 않는 스토리지를 자동 정리할지, 데이터를 보존하고 관리자가 확인할지를 정해야 하기 때문입니다. 정책 PV·실제 스토리지 처리 재사용·주의점 Retain PV와 데이터·스토리지를 보존합니다. PV는 보통 Released 상태로 남습니다. 관리자가 데이터 확인, 정리, 재사용 절차를 처리합니다. 새 PVC에 곧바로 자동 재할당되지 않습니다. Delete 지원되는 드라이버에서 PV 오브젝트와 연결된 실제 스토리지를 삭제합니다. 데이터도 잃을 수 있습니다. 드라이버 처리와 보호 장치 때문에 즉시 완료되지 않을 수 있습니다. Recycle deprecated 지원되는 과거 플러그인에서 데이터를 기본 정리한 뒤 볼륨을 재사용하던 방식입니다. 폐기 예정으로 표시된 과거 방식 입니다. 신규 구성에 권장하지 않으며 공식 문서는 동적 프로비저닝을 권장합니다. PVC 삭제 요청 사용 중이라면 제거가 지연될 수 있습니다. PVC 제거·PV 해제 PV의 reclaim policy를 기준으로 후속 처리합니다. Retain / Delete 관리자가 보존·정리하거나, 지원 드라이버가 스토리지를 삭제합니다. 예시: demo-data를 지우기 전에 확인하기 # demo-data 행의 VOLUME 열에서 연결된 PV 이름 확인 kubectl get pvc demo-data -n default # 위 이름의 PV 행에서 RECLAIM POLICY 확인 (조회 권한 필요) kubectl get pv 예를 들어 연결된 PV가 Retain 이면 PVC를 삭제해도 스토리지가 보존됩니다. Delete 이면 드라이버가 스토리지까지 삭제할 수 있으므로, 중요한 데이터는 삭제 전에 해당 PV의 실제 정책과 백업 여부 를 확인해야 합니다. 📌 핵심 정리 판단 기준은 Pod가 끝났는지 가 아니라 PVC가 제거된 뒤 PV를 어떻게 처리할지 입니다. Retain은 백업을 대신하지 않으며, Delete의 실제 동작은 드라이버 지원에 달려 있습니다. 공식 문서: PV 회수 정책·Recycle deprecated · PV 정책 확인·변경",
       "url": "lecture_note/kubernetes.html#k8s-reclaim-policy"
@@ -796,7 +812,7 @@
     {
       "course": "kubernetes",
       "courseTitle": "Kubernetes 기초",
-      "number": 12,
+      "number": 14,
       "title": "동적 프로비저닝과 StorageClass",
       "text": "08 — 동적 프로비저닝 ⚙️ PVC 요청에 맞춰 스토리지 만들기 프로비저닝 은 사용할 자원을 준비하는 일입니다. 동적 프로비저닝에서는 PVC 요청에 따라 provisioner가 실제 스토리지와 PV를 생성 합니다. 요청마다 관리자가 디스크와 PV를 직접 준비하는 반복 작업을 줄입니다. 구분 정적 프로비저닝 동적 프로비저닝 누가 언제 준비? 관리자가 실제 스토리지와 PV를 미리 준비 PVC 요청을 바탕으로 provisioner가 스토리지와 PV를 생성 PVC 연결 용량·접근 방식·클래스 등 조건이 맞는 기존 PV에 바인딩 선택한 StorageClass로 생성한 PV에 바인딩 필요한 준비 실제 스토리지, PV 정의, 접근을 지원하는 드라이버 적절한 StorageClass, 동작하는 provisioner·드라이버, 생성 권한과 자원 StorageClass는 생성 방법과 정책을 선택합니다 StorageClass 는 provisioner, 스토리지별 매개변수, 회수 정책, 바인딩 시점 등을 정의하는 클러스터 범위 오브젝트 입니다. PVC의 storageClassName 은 사용할 클래스를 지정합니다. 클래스 자체가 데이터를 저장하거나 디스크를 생성하는 프로그램은 아닙니다. 1. PVC 요청 용량·접근 방식과 storageClassName 지정 2. 클래스·provisioner 선택한 클래스의 설정을 읽고 생성 처리 3. 스토리지·PV 생성 실제 저장 공간과 이를 나타내는 PV 준비 4. PVC 바인딩 요청과 PV 연결 5. Pod 사용 PVC를 참조한 볼륨을 컨테이너에 마운트 WaitForFirstConsumer 클래스는 PVC만 만들었을 때 생성을 기다릴 수 있습니다. 이를 사용하는 Pod의 배치 조건을 확인한 뒤 프로비저닝·바인딩하므로, 위 도식은 논리적 흐름이며 항상 PVC 생성 즉시 진행되는 것은 아닙니다. 예시: 앞의 standard는 무엇일까요? # 클래스 이름과 provisioner, 정책, 바인딩 방식 확인 kubectl get storageclass kubectl get storageclass standard -o yaml 앞의 PVC 예제는 storageClassName: standard 로 선택했습니다. 아래는 Minikube의 기본 hostPath provisioner 구성을 설명하기 위한 주요 필드 예시입니다. 기존 클래스를 덮어쓰는 실습이 아니며 실제 조회 결과를 기준 으로 합니다. apiVersion: storage.k8s.io/v1 kind: StorageClass metadata: name: standard provisioner: k8s.io/minikube-hostpath # 환경 의존: Minikube 기본 provisioner reclaimPolicy: Delete volumeBindingMode: Immediate 동적으로 생성된 PV는 생성 시 StorageClass의 reclaimPolicy를 물려받습니다. StorageClass에서 이를 생략하면 기본값은 Delete 입니다. 이미 생성된 볼륨의 삭제 결과는 해당 PV의 spec.persistentVolumeReclaimPolicy 를 확인해야 합니다. 📌 환경별 전제조건 PVC의 storageClassName 을 생략하면 기본 StorageClass가 사용됩니다. 기본 클래스도 적합한 PV도 없으면 요청이 대기할 수 있습니다. storageClassName: \"\" 는 생략과 달리 클래스 없는 PV를 요청하며 동적 프로비저닝을 끕니다. 운영 환경은 보통 스토리지에 맞는 CSI 드라이버와 provisioner 가 필요합니다. StorageClass YAML만 만든다고 드라이버가 설치되지는 않습니다. Minikube의 기본 hostPath provisioner는 간단한 로컬 실습용이며 CSI 드라이버와는 다릅니다. 여기서는 단일 노드에 한정합니다. kind·Docker Desktop·사내 환경은 클래스와 지원 기능을 별도로 확인합니다. 앞의 PVC가 Pending이면 클래스 이름, provisioner 상태, 용량·권한, volumeBindingMode 와 Pod 생성 여부를 확인합니다. 📌 핵심 정리 PVC는 요청, StorageClass는 생성 방식·정책, provisioner는 실제 생성 담당 입니다. 준비된 스토리지 환경이 있어야 자동으로 동작합니다. 공식 문서: 동적 프로비저닝 · StorageClass·기본 정책·바인딩 시점 · Minikube 기본 provisioner와 CSI의 차이",
       "url": "lecture_note/kubernetes.html#k8s-dynamic-provisioning"
@@ -804,95 +820,95 @@
     {
       "course": "kubernetes",
       "courseTitle": "Kubernetes 기초",
-      "number": 13,
+      "number": 15,
       "title": "Stateful vs Stateless 애플리케이션",
       "text": "05 — Stateful vs Stateless 애플리케이션 ⎈ Stateful vs Stateless 애플리케이션 개념의 이해 Kubernetes에서 애플리케이션을 배포할 때 가장 중요한 결정 중 하나는 해당 애플리케이션이 상태를 유지해야 하는지 여부입니다. 구분 Stateless (무상태) Stateful (상태유지) 데이터 저장 인스턴스별 상태에 의존하지 않음 (외부 DB 저장 가능) 인스턴스의 상태·식별자와 저장 데이터 유지 필요 Pod 이름 (대표 컨트롤러 기준) Deployment: 생성 시 접미사 부여 (myapp-7d8f9-xyz) StatefulSet: 순번 기반 이름 유지 (mysql-0, mysql-1); 재생성 시 UID는 변경 스케일링 쉬움 (언제든 추가/제거) 복잡 (순서 보장 필요) 복제본 모두 동일 각각 고유한 상태 스토리지 불필요 또는 공유 각 Pod마다 전용 예시 웹 서버, API 서버 데이터베이스, 메시지 큐",
-      "url": "lecture_note/kubernetes.html#slide-13"
-    },
-    {
-      "course": "kubernetes",
-      "courseTitle": "Kubernetes 기초",
-      "number": 14,
-      "title": "Deployment",
-      "text": "06 — Deployment ⎈ Deployment 정의 Deployment 는 Pod의 배포를 관리하는 가장 기본적인 리소스입니다. ReplicaSet을 통해 지정된 수의 Pod 복제본을 유지하고, 롤링 업데이트와 롤백을 지원합니다. 주요 기능 🔄 롤링 업데이트 새 버전을 점진적으로 배포하여 무중단 업데이트 ↩️ 롤백 문제 발생 시 이전 버전으로 즉시 복구 📊 복제본 관리 지정된 수의 Pod를 항상 유지 🔧 자동 복구 실패한 Pod를 자동으로 재생성",
-      "url": "lecture_note/kubernetes.html#slide-14"
-    },
-    {
-      "course": "kubernetes",
-      "courseTitle": "Kubernetes 기초",
-      "number": 15,
-      "title": "Service",
-      "text": "07 — Service ⎈ Service 정의 Service 는 Pod 집합에 대한 안정적인 네트워크 엔드포인트 를 제공합니다. Pod는 언제든 재생성될 수 있고 IP가 변경되므로, Service를 통해 일관된 접근 방법을 제공해야 합니다. 🔗 Pod 간 통신은 어떻게 할까? Pod는 생성될 때마다 새로운 IP 를 받습니다. 따라서 직접 IP로 통신하면 Pod가 재시작될 때 연결이 끊깁니다. 이 문제를 Service가 해결합니다. 📌 핵심 원리: Label과 Selector Service는 Label Selector 를 사용하여 특정 Label을 가진 Pod들을 자동으로 찾아 트래픽을 전달합니다. # Pod에 Label 부여 (Deployment에서 설정) labels: app: myapp ← 이 Label을 가진 Pod를 # Service가 Selector로 찾아서 연결 selector: app: myapp ← 자동으로 찾아 트래픽 전달 🌐 다른 Pod에서 접근하는 방법 같은 클러스터 내의 다른 Pod는 Service 이름 으로 접근할 수 있습니다. Kubernetes가 자동으로 DNS를 생성해줍니다. # 같은 네임스페이스 내에서 curl http://myapp-service:80 # 다른 네임스페이스에서 curl http://myapp-service.default.svc.cluster.local:80 Service 타입 타입 설명 사용 사례 ClusterIP 클러스터 내부에서만 접근 가능 (기본값) 내부 마이크로서비스 간 통신 NodePort 각 노드의 특정 포트로 외부 접근 가능 개발/테스트 환경 LoadBalancer 클라우드 로드밸런서 자동 생성 프로덕션 외부 노출 서비스 💡 Service Discovery Kubernetes는 Service에 대해 자동으로 DNS 레코드를 생성합니다. Pod는 Service 이름만 알면 IP를 몰라도 통신할 수 있습니다. 형식: [서비스명].[네임스페이스].svc.cluster.local",
       "url": "lecture_note/kubernetes.html#slide-15"
     },
     {
       "course": "kubernetes",
       "courseTitle": "Kubernetes 기초",
       "number": 16,
-      "title": "Ingress",
-      "text": "08 — Ingress ⎈ Ingress 정의 Ingress 는 클러스터 외부에서 내부 서비스로의 HTTP/HTTPS 라우팅 을 관리합니다. 하나의 IP 주소로 여러 서비스를 노출하고, 도메인 기반 라우팅, SSL/TLS 종료, 경로 기반 라우팅 등을 제공합니다. ⚠️ Ingress Controller 필요 Ingress 리소스를 사용하려면 Ingress Controller가 클러스터에 설치되어 있어야 합니다. 주요 Controller: NGINX, Traefik, HAProxy, AWS ALB, GKE Ingress 🔄 요청 흐름 (Request Flow) 사용자의 요청이 어떤 과정을 거쳐 최종 애플리케이션까지 도달하는지 살펴봅니다. 👤 사용자 https://myapp.example.com/api 요청 ▼ 🌐 Ingress Controller SSL/TLS 처리 · 도메인/경로 기반 라우팅 ▼ / ▼ /api 📦 Service A frontend · port:80 📦 Service B api · port:8080 ▼ 로드밸런싱 ▼ 로드밸런싱 🟢 Pod 1 · 🟢 Pod 2 · 🟢 Pod 3 🟢 Pod 1 · 🟢 Pod 2 · 🟢 Pod 3 단계 구성요소 역할 ① 사용자 도메인으로 HTTPS 요청 전송 ② Ingress 도메인/경로 기반으로 적절한 Service로 라우팅 ③ Service 로드밸런싱을 통해 건강한 Pod 선택 ④ Pod 실제 애플리케이션이 요청 처리 후 응답",
+      "title": "Deployment",
+      "text": "06 — Deployment ⎈ Deployment 정의 Deployment 는 Pod의 배포를 관리하는 가장 기본적인 리소스입니다. ReplicaSet을 통해 지정된 수의 Pod 복제본을 유지하고, 롤링 업데이트와 롤백을 지원합니다. 주요 기능 🔄 롤링 업데이트 새 버전을 점진적으로 배포하여 무중단 업데이트 ↩️ 롤백 문제 발생 시 이전 버전으로 즉시 복구 📊 복제본 관리 지정된 수의 Pod를 항상 유지 🔧 자동 복구 실패한 Pod를 자동으로 재생성",
       "url": "lecture_note/kubernetes.html#slide-16"
     },
     {
       "course": "kubernetes",
       "courseTitle": "Kubernetes 기초",
       "number": 17,
-      "title": "Pod 상태 조회",
-      "text": "09 — kubectl get ⎈ 🔍 Pod 상태 조회 kubectl get 은 리소스의 현재 상태를 요약해서 보여줍니다. # 현재 네임스페이스의 Pod 목록 kubectl get pods # 모든 네임스페이스의 Pod kubectl get pods -A # 상세 정보 포함 (Node, IP 등) kubectl get pods -o wide 🔎 Pod 상태 해석 STATUS 의미 대응 Running 정상 실행 중 — Pending 스케줄링 대기 중 리소스 부족 또는 노드 확인 CrashLoopBackOff 반복적으로 실패 후 재시작 kubectl logs 로 원인 확인 ImagePullBackOff 이미지를 가져올 수 없음 이미지 이름/태그/레지스트리 확인 Completed 작업 완료 (Job 등) 정상 종료",
+      "title": "Service",
+      "text": "07 — Service ⎈ Service 정의 Service 는 Pod 집합에 대한 안정적인 네트워크 엔드포인트 를 제공합니다. Pod는 언제든 재생성될 수 있고 IP가 변경되므로, Service를 통해 일관된 접근 방법을 제공해야 합니다. 🔗 Pod 간 통신은 어떻게 할까? Pod는 생성될 때마다 새로운 IP 를 받습니다. 따라서 직접 IP로 통신하면 Pod가 재시작될 때 연결이 끊깁니다. 이 문제를 Service가 해결합니다. 📌 핵심 원리: Label과 Selector Service는 Label Selector 를 사용하여 특정 Label을 가진 Pod들을 자동으로 찾아 트래픽을 전달합니다. # Pod에 Label 부여 (Deployment에서 설정) labels: app: myapp ← 이 Label을 가진 Pod를 # Service가 Selector로 찾아서 연결 selector: app: myapp ← 자동으로 찾아 트래픽 전달 🌐 다른 Pod에서 접근하는 방법 같은 클러스터 내의 다른 Pod는 Service 이름 으로 접근할 수 있습니다. Kubernetes가 자동으로 DNS를 생성해줍니다. # 같은 네임스페이스 내에서 curl http://myapp-service:80 # 다른 네임스페이스에서 curl http://myapp-service.default.svc.cluster.local:80 Service 타입 타입 설명 사용 사례 ClusterIP 클러스터 내부에서만 접근 가능 (기본값) 내부 마이크로서비스 간 통신 NodePort 각 노드의 특정 포트로 외부 접근 가능 개발/테스트 환경 LoadBalancer 클라우드 로드밸런서 자동 생성 프로덕션 외부 노출 서비스 💡 Service Discovery Kubernetes는 Service에 대해 자동으로 DNS 레코드를 생성합니다. Pod는 Service 이름만 알면 IP를 몰라도 통신할 수 있습니다. 형식: [서비스명].[네임스페이스].svc.cluster.local",
       "url": "lecture_note/kubernetes.html#slide-17"
     },
     {
       "course": "kubernetes",
       "courseTitle": "Kubernetes 기초",
       "number": 18,
-      "title": "상세 정보 확인",
-      "text": "10 — kubectl describe ⎈ 🔍 상세 정보 확인 kubectl describe 는 특정 리소스의 상세 정보와 이벤트 기록을 보여줍니다. # Pod의 전체 이벤트와 상세 정보 확인 kubectl describe pod [Pod 이름] # 출력 내용: # - Pod가 어느 Node에 배치되었는지 # - 컨테이너 상태 (Running, Waiting, Terminated) # - 최근 이벤트 (스케줄링, 이미지 Pull, 실패 원인 등) # - 리소스 requests/limits 💡 describe는 장애 진단의 핵심 도구 Pod가 Pending 이나 CrashLoopBackOff 일 때, describe 의 Events 섹션에서 원인을 파악할 수 있습니다.",
+      "title": "Ingress",
+      "text": "08 — Ingress ⎈ Ingress 정의 Ingress 는 클러스터 외부에서 내부 서비스로의 HTTP/HTTPS 라우팅 을 관리합니다. 하나의 IP 주소로 여러 서비스를 노출하고, 도메인 기반 라우팅, SSL/TLS 종료, 경로 기반 라우팅 등을 제공합니다. ⚠️ Ingress Controller 필요 Ingress 리소스를 사용하려면 Ingress Controller가 클러스터에 설치되어 있어야 합니다. 주요 Controller: NGINX, Traefik, HAProxy, AWS ALB, GKE Ingress 🔄 요청 흐름 (Request Flow) 사용자의 요청이 어떤 과정을 거쳐 최종 애플리케이션까지 도달하는지 살펴봅니다. 👤 사용자 https://myapp.example.com/api 요청 ▼ 🌐 Ingress Controller SSL/TLS 처리 · 도메인/경로 기반 라우팅 ▼ / ▼ /api 📦 Service A frontend · port:80 📦 Service B api · port:8080 ▼ 로드밸런싱 ▼ 로드밸런싱 🟢 Pod 1 · 🟢 Pod 2 · 🟢 Pod 3 🟢 Pod 1 · 🟢 Pod 2 · 🟢 Pod 3 단계 구성요소 역할 ① 사용자 도메인으로 HTTPS 요청 전송 ② Ingress 도메인/경로 기반으로 적절한 Service로 라우팅 ③ Service 로드밸런싱을 통해 건강한 Pod 선택 ④ Pod 실제 애플리케이션이 요청 처리 후 응답",
       "url": "lecture_note/kubernetes.html#slide-18"
     },
     {
       "course": "kubernetes",
       "courseTitle": "Kubernetes 기초",
       "number": 19,
-      "title": "로그 확인",
-      "text": "11 — kubectl logs ⎈ 🔍 로그 확인 kubectl logs 는 애플리케이션이 출력하는 로그를 확인하여 에러 원인을 진단 합니다. # Pod 로그 조회 kubectl logs [Pod 이름] # 실시간 로그 스트리밍 (-f = follow) kubectl logs -f [Pod 이름] # 크래시된 이전 컨테이너의 로그 kubectl logs [Pod 이름] --previous # 최근 1시간의 로그만 보기 kubectl logs [Pod 이름] --since=1h",
+      "title": "Pod 상태 조회",
+      "text": "09 — kubectl get ⎈ 🔍 Pod 상태 조회 kubectl get 은 리소스의 현재 상태를 요약해서 보여줍니다. # 현재 네임스페이스의 Pod 목록 kubectl get pods # 모든 네임스페이스의 Pod kubectl get pods -A # 상세 정보 포함 (Node, IP 등) kubectl get pods -o wide 🔎 Pod 상태 해석 STATUS 의미 대응 Running 정상 실행 중 — Pending 스케줄링 대기 중 리소스 부족 또는 노드 확인 CrashLoopBackOff 반복적으로 실패 후 재시작 kubectl logs 로 원인 확인 ImagePullBackOff 이미지를 가져올 수 없음 이미지 이름/태그/레지스트리 확인 Completed 작업 완료 (Job 등) 정상 종료",
       "url": "lecture_note/kubernetes.html#slide-19"
     },
     {
       "course": "kubernetes",
       "courseTitle": "Kubernetes 기초",
       "number": 20,
-      "title": "컨테이너 내부 접속",
-      "text": "12 — kubectl exec ⎈ 🔍 컨테이너 내부 접속 kubectl exec 는 실행 중인 컨테이너 내부에 직접 접속하여 디버깅 을 수행합니다. # Pod 내부에 bash 셸로 접속 kubectl exec -it [Pod 이름] -- /bin/bash # Pod 내부에서 특정 명령어 실행 kubectl exec [Pod 이름] -- ls /app kubectl exec [Pod 이름] -- cat /app/config.yaml # 네트워크 연결 확인 (Pod 내부에서) kubectl exec [Pod 이름] -- curl http://other-service:80 🩺 장애 진단 체크리스트 Pod가 죽었을 때 확인 순서 kubectl get pods → STATUS 확인 kubectl describe pod [이름] → Events에서 원인 파악 kubectl logs [이름] → 애플리케이션 에러 확인 kubectl logs [이름] --previous → 크래시 전 로그 확인 kubectl exec -it [이름] -- /bin/bash → 내부 직접 확인",
+      "title": "상세 정보 확인",
+      "text": "10 — kubectl describe ⎈ 🔍 상세 정보 확인 kubectl describe 는 특정 리소스의 상세 정보와 이벤트 기록을 보여줍니다. # Pod의 전체 이벤트와 상세 정보 확인 kubectl describe pod [Pod 이름] # 출력 내용: # - Pod가 어느 Node에 배치되었는지 # - 컨테이너 상태 (Running, Waiting, Terminated) # - 최근 이벤트 (스케줄링, 이미지 Pull, 실패 원인 등) # - 리소스 requests/limits 💡 describe는 장애 진단의 핵심 도구 Pod가 Pending 이나 CrashLoopBackOff 일 때, describe 의 Events 섹션에서 원인을 파악할 수 있습니다.",
       "url": "lecture_note/kubernetes.html#slide-20"
     },
     {
       "course": "kubernetes",
       "courseTitle": "Kubernetes 기초",
       "number": 21,
-      "title": "설정 관리",
-      "text": "13 — ConfigMap ⎈ 📄 설정 관리 ConfigMap 은 환경 변수, 설정 파일 경로, 로그 레벨 등 민감하지 않은 데이터 를 저장합니다. apiVersion: v1 kind: ConfigMap metadata: name: app-config data: DATABASE_URL: \"mysql://db:3306/mydb\" LOG_LEVEL: \"info\" APP_MODE: \"production\" 💡 왜 사용하나요? 코드 변경 없이 설정만 변경 하여 재배포 가능 환경별(dev/staging/prod) 다른 설정 을 사용 가능",
+      "title": "로그 확인",
+      "text": "11 — kubectl logs ⎈ 🔍 로그 확인 kubectl logs 는 애플리케이션이 출력하는 로그를 확인하여 에러 원인을 진단 합니다. # Pod 로그 조회 kubectl logs [Pod 이름] # 실시간 로그 스트리밍 (-f = follow) kubectl logs -f [Pod 이름] # 크래시된 이전 컨테이너의 로그 kubectl logs [Pod 이름] --previous # 최근 1시간의 로그만 보기 kubectl logs [Pod 이름] --since=1h",
       "url": "lecture_note/kubernetes.html#slide-21"
     },
     {
       "course": "kubernetes",
       "courseTitle": "Kubernetes 기초",
       "number": 22,
-      "title": "민감 정보 관리",
-      "text": "14 — Secret ⎈ 🔐 민감 정보 관리 Secret 은 비밀번호, API 키, 토큰 등 외부에 노출되면 안 되는 데이터 를 base64 인코딩하여 저장합니다. apiVersion: v1 kind: Secret metadata: name: db-secret type: Opaque data: username: YWRtaW4= # base64(\"admin\") password: cGFzc3dvcmQ= # base64(\"password\") 📌 Pod에서 사용하는 방법 # Pod YAML에서 환경변수로 주입 env: - name: DATABASE_URL valueFrom: configMapKeyRef: name: app-config key: DATABASE_URL - name: DB_PASSWORD valueFrom: secretKeyRef: name: db-secret key: password 💡 보안 강화 Secret은 별도의 권한 관리(RBAC)를 통해 특정 사용자나 Pod만 접근할 수 있도록 보안을 강화 할 수 있습니다.",
+      "title": "컨테이너 내부 접속",
+      "text": "12 — kubectl exec ⎈ 🔍 컨테이너 내부 접속 kubectl exec 는 실행 중인 컨테이너 내부에 직접 접속하여 디버깅 을 수행합니다. # Pod 내부에 bash 셸로 접속 kubectl exec -it [Pod 이름] -- /bin/bash # Pod 내부에서 특정 명령어 실행 kubectl exec [Pod 이름] -- ls /app kubectl exec [Pod 이름] -- cat /app/config.yaml # 네트워크 연결 확인 (Pod 내부에서) kubectl exec [Pod 이름] -- curl http://other-service:80 🩺 장애 진단 체크리스트 Pod가 죽었을 때 확인 순서 kubectl get pods → STATUS 확인 kubectl describe pod [이름] → Events에서 원인 파악 kubectl logs [이름] → 애플리케이션 에러 확인 kubectl logs [이름] --previous → 크래시 전 로그 확인 kubectl exec -it [이름] -- /bin/bash → 내부 직접 확인",
       "url": "lecture_note/kubernetes.html#slide-22"
     },
     {
       "course": "kubernetes",
       "courseTitle": "Kubernetes 기초",
       "number": 23,
-      "title": "자주 발생하는 장애 사례 분석",
-      "text": "15 — 자주 발생하는 장애 사례 분석 ⎈ 🚨 자주 발생하는 장애 사례 분석 kubectl describe pod 에서 자주 만나는 장애 상황과 해결 방법을 알아봅니다. 1️⃣ 메모리 장애 — OOM과 퇴거를 구분 종료 이유와 이벤트를 먼저 확인하고, 앞 절의 메모리 장애 점검 순서로 원인을 좁힙니다. 컨테이너 재시작과 컨트롤러의 새 Pod 생성을 구분하세요. 메모리 장애 점검 순서로 이동 → 2️⃣ CrashLoopBackOff — 반복 크래시 ❌ 증상: Pod 안의 컨테이너가 반복 종료·재시작됨 $ kubectl describe pod myapp-pod State: Waiting Reason: CrashLoopBackOff ← 반복적으로 크래시 후 재시작 Restart Count: 5 Events: Warning BackOff Back-off restarting failed container 원인: 애플리케이션이 시작 직후 에러로 종료 → 재시작 → 또 종료 반복 해결: kubectl logs [Pod이름] --previous 로 크래시 전 로그 확인 환경변수 누락, DB 연결 실패, 설정 파일 오류 등 확인 컨테이너 이미지가 올바른지 확인 ( docker run 으로 로컬 테스트) 3️⃣ ImagePullBackOff — 이미지 가져오기 실패 ❌ 증상: Pod가 Pending 상태에서 멈춤 $ kubectl describe pod myapp-pod State: Waiting Reason: ImagePullBackOff ← 이미지를 가져올 수 없음 Events: Warning Failed Failed to pull image \"myapp:v99\" Warning Failed Error: ErrImagePull Normal BackOff Back-off pulling image \"myapp:v99\" 원인: 이미지 이름/태그 오타, Private 레지스트리 인증 실패, 이미지 미존재 해결: 이미지 이름과 태그가 정확한지 확인 Private 레지스트리면 imagePullSecrets 설정 확인 docker pull [이미지] 로 로컬에서 테스트",
+      "title": "설정 관리",
+      "text": "13 — ConfigMap ⎈ 📄 설정 관리 ConfigMap 은 환경 변수, 설정 파일 경로, 로그 레벨 등 민감하지 않은 데이터 를 저장합니다. apiVersion: v1 kind: ConfigMap metadata: name: app-config data: DATABASE_URL: \"mysql://db:3306/mydb\" LOG_LEVEL: \"info\" APP_MODE: \"production\" 💡 왜 사용하나요? 코드 변경 없이 설정만 변경 하여 재배포 가능 환경별(dev/staging/prod) 다른 설정 을 사용 가능",
       "url": "lecture_note/kubernetes.html#slide-23"
     },
     {
       "course": "kubernetes",
       "courseTitle": "Kubernetes 기초",
       "number": 24,
+      "title": "민감 정보 관리",
+      "text": "14 — Secret ⎈ 🔐 민감 정보 관리 Secret 은 비밀번호, API 키, 토큰 등 외부에 노출되면 안 되는 데이터 를 base64 인코딩하여 저장합니다. apiVersion: v1 kind: Secret metadata: name: db-secret type: Opaque data: username: YWRtaW4= # base64(\"admin\") password: cGFzc3dvcmQ= # base64(\"password\") 📌 Pod에서 사용하는 방법 # Pod YAML에서 환경변수로 주입 env: - name: DATABASE_URL valueFrom: configMapKeyRef: name: app-config key: DATABASE_URL - name: DB_PASSWORD valueFrom: secretKeyRef: name: db-secret key: password 💡 보안 강화 Secret은 별도의 권한 관리(RBAC)를 통해 특정 사용자나 Pod만 접근할 수 있도록 보안을 강화 할 수 있습니다.",
+      "url": "lecture_note/kubernetes.html#slide-24"
+    },
+    {
+      "course": "kubernetes",
+      "courseTitle": "Kubernetes 기초",
+      "number": 25,
+      "title": "자주 발생하는 장애 사례 분석",
+      "text": "15 — 자주 발생하는 장애 사례 분석 ⎈ 🚨 자주 발생하는 장애 사례 분석 kubectl describe pod 에서 자주 만나는 장애 상황과 해결 방법을 알아봅니다. 1️⃣ 메모리 장애 — OOM과 퇴거를 구분 종료 이유와 이벤트를 먼저 확인하고, 앞 절의 메모리 장애 점검 순서로 원인을 좁힙니다. 컨테이너 재시작과 컨트롤러의 새 Pod 생성을 구분하세요. 메모리 장애 점검 순서로 이동 → 2️⃣ CrashLoopBackOff — 반복 크래시 ❌ 증상: Pod 안의 컨테이너가 반복 종료·재시작됨 $ kubectl describe pod myapp-pod State: Waiting Reason: CrashLoopBackOff ← 반복적으로 크래시 후 재시작 Restart Count: 5 Events: Warning BackOff Back-off restarting failed container 원인: 애플리케이션이 시작 직후 에러로 종료 → 재시작 → 또 종료 반복 해결: kubectl logs [Pod이름] --previous 로 크래시 전 로그 확인 환경변수 누락, DB 연결 실패, 설정 파일 오류 등 확인 컨테이너 이미지가 올바른지 확인 ( docker run 으로 로컬 테스트) 3️⃣ ImagePullBackOff — 이미지 가져오기 실패 ❌ 증상: Pod가 Pending 상태에서 멈춤 $ kubectl describe pod myapp-pod State: Waiting Reason: ImagePullBackOff ← 이미지를 가져올 수 없음 Events: Warning Failed Failed to pull image \"myapp:v99\" Warning Failed Error: ErrImagePull Normal BackOff Back-off pulling image \"myapp:v99\" 원인: 이미지 이름/태그 오타, Private 레지스트리 인증 실패, 이미지 미존재 해결: 이미지 이름과 태그가 정확한지 확인 Private 레지스트리면 imagePullSecrets 설정 확인 docker pull [이미지] 로 로컬에서 테스트",
+      "url": "lecture_note/kubernetes.html#slide-25"
+    },
+    {
+      "course": "kubernetes",
+      "courseTitle": "Kubernetes 기초",
+      "number": 26,
       "title": "CPU·메모리 Requests와 Limits",
       "text": "15 — CPU·메모리 Requests와 Limits 📊 요청량과 사용 상한 구분하기 Requests 는 스케줄러가 Pod를 어느 노드에 배치할지 판단할 때 사용하는 자원 요청량 입니다. Limits 는 실행 중 컨테이너에 적용할 사용 상한입니다. 두 값을 구분하면 배치할 자원과 실제 사용량을 함께 관리할 수 있습니다. Requests: “적어도 이만큼 보장”만으로는 부족합니다 CPU request: 배치 판단에 쓰이며, CPU 경쟁 시 컨테이너에 CPU 시간을 배분하는 상대적 기준이 됩니다. 일반적인 공유 CPU 환경에서 특정 코어를 전용으로 할당한다는 뜻은 아닙니다. Memory request: 주로 스케줄링과 노드의 메모리 압박 시 판단에 사용됩니다. 요청한 메모리를 앱이 미리 할당받아 항상 점유하는 것은 아닙니다. Request는 실제 사용량이 아닙니다. 한가할 때는 적게 쓰고, 여유 자원과 limit 설정에 따라 request보다 더 사용할 수 있습니다. 메모리 request를 넘었다는 이유만으로 즉시 종료되지는 않습니다. Limits: CPU와 메모리는 제한 방식이 다릅니다 CPU limit 은 일정 기간에 사용할 수 있는 CPU 시간을 제한합니다. 할당된 시간을 다 쓰면 throttling(실행 억제·대기) 이 발생합니다. Memory limit 은 메모리 사용 상한이며, 초과 상황에서 커널이 프로세스를 OOM 종료할 수 있습니다. CPU처럼 시간을 나누어 기다리게 하는 방식이 아닙니다. 예시: 컨테이너 하나의 resources 설정 apiVersion: v1 kind: Pod metadata: name: resource-demo namespace: default spec: containers: - name: app image: busybox:1.37 command: [\"sh\", \"-c\", \"sleep 3600\"] resources: requests: cpu: \"500m\" memory: \"1Gi\" limits: cpu: \"2\" memory: \"4Gi\" 이 설정은 컨테이너별 spec.containers[].resources.requests 와 resources.limits 에 작성합니다. 예제는 자원을 소비하는 부하 테스트가 아니라 설정 위치를 보여줍니다. 단위 읽는 방법 예제의 의미 CPU · m 1000m = 1 CPU , 500m = 0.5 CPU . 1 CPU는 환경에 따라 가상 코어 또는 논리 CPU에 해당합니다. 요청은 0.5 CPU, 상한은 2 CPU 메모리 · Mi / Gi 1Mi = 2²⁰ bytes , 1Gi = 2³⁰ bytes = 1024Mi . 십진 단위 M·G와 다릅니다. 요청은 1Gi, 상한은 4Gi 기존 실습 환경의 Linux 컨테이너 기준입니다. Minikube·kind·Docker Desktop에 할당한 자원, 네임스페이스의 LimitRange·ResourceQuota, 이미지 접근 권한을 확인하세요. cgroup·런타임·CPU 관리 정책과 Windows 노드에서는 세부 동작이 달라질 수 있습니다. 이 예제는 기본적인 컨테이너별 설정을 사용합니다. 📌 핵심 정리 Request는 배치와 자원 배분의 기준, limit은 실행 중 상한 입니다. CPU는 시간 제한, 메모리는 용량 제한이라는 차이를 기억하세요. 다음에는 같은 설정의 Pod 여러 개를 한 노드에 배치해 봅니다. 공식 문서: Requests·Limits와 단위 · CPU 요청·제한 · 메모리 요청·제한",
       "url": "lecture_note/kubernetes.html#k8s-resource-requests-limits"
@@ -900,7 +916,7 @@
     {
       "course": "kubernetes",
       "courseTitle": "Kubernetes 기초",
-      "number": 25,
+      "number": 27,
       "title": "Overcommit과 자원 경쟁",
       "text": "16 — Overcommit과 자원 경쟁 ⚖️ 배치 가능과 동시 최대 사용은 다릅니다 Allocatable 은 시스템용 예약분 등을 제외하고 Pod에 제공할 수 있는 노드 자원 입니다. 일반적인 CPU·메모리 배치 판단에서는 이미 배치된 Pod와 새 Pod의 requests 합계 를 allocatable과 비교합니다. 단순히 지금 측정한 사용량이 낮다고 계속 배치하지는 않습니다. Overcommit 은 여기서는 limits 합계가 allocatable보다 큰 설정 을 말합니다. 실제 사용량이 서로 다른 시점에 증가한다면 자원을 효율적으로 쓸 수 있지만, 모든 컨테이너가 동시에 많이 사용하면 경쟁이나 부족이 발생합니다. 예시: CPU 4개·메모리 8Gi인 노드에 Pod 4개 각 Pod에 앞의 설정을 가진 앱 컨테이너가 하나씩 있다고 가정합니다. 표는 다른 Pod의 requests, init container, Pod overhead 등 추가 사용·요청을 제외한 단순 계산 입니다. 실제 환경은 기존 Pod와 다른 배치 조건도 확인해야 합니다. 항목 CPU 메모리 노드 allocatable 4 CPU 8Gi Pod 1개 request 500m = 0.5 CPU 1Gi Pod 4개 requests 합계 500m × 4 = 2000m = 2 CPU 1Gi × 4 = 4Gi Pod 1개 limit 2 CPU 4Gi Pod 4개 limits 합계 2 × 4 = 8 CPU 4Gi × 4 = 16Gi 비교 requests 2 ≤ 4, limits 8 > 4 requests 4Gi ≤ 8Gi, limits 16Gi > 8Gi 이 가정의 자원 요청량 기준으로는 네 개를 배치할 수 있습니다. 하지만 노드 자원이 늘어나는 것은 아니므로, 네 개가 동시에 각각 2 CPU·4Gi를 모두 사용하는 것은 불가능합니다. limit은 그만큼의 용량을 노드에 예약하는 값이 아닙니다. 배치 전 · 스케줄러 requests 합계와 allocatable을 비교합니다. 실행 중 · 실제 사용량 증가 여유가 있으면 request보다 더 사용할 수 있습니다. 동시 사용 · 경쟁과 부족 CPU 시간 배분·throttling, 메모리 OOM·eviction을 구분합니다. 자원이 부족해지면? CPU 경쟁: 여러 컨테이너가 CPU 시간을 나누어 쓰므로 응답 지연이 커질 수 있습니다. 자신의 CPU limit에 도달하면 throttling이 발생하며, 이는 노드 전체가 한가해도 일어날 수 있습니다. 메모리 부족: CPU처럼 단순히 사용 시간을 나눌 수 없습니다. 컨테이너 상한 초과 등에 따른 OOM 종료 또는 노드 압박을 완화하기 위한 kubelet의 Pod eviction(퇴거) 이 발생할 수 있습니다. 서로 다른 사건: OOM은 프로세스 종료이며 컨테이너가 OOMKilled 로 보고될 수 있습니다. Eviction은 kubelet이 Pod를 종료하는 동작입니다. 노드 메모리가 부족하면 개별 컨테이너가 자기 limit 미만이어도 영향을 받을 수 있습니다. CPU 부족 자체가 OOMKilled의 원인은 아닙니다. 핵심 비교: CPU와 메모리 구분 CPU 메모리 Request 스케줄링 기준 + 경쟁 시 CPU 시간 배분 기준 스케줄링 기준 + 메모리 압박 시 사용량과 함께 판단 Request보다 더 사용 여유 CPU와 limit 범위 내에서 가능 여유 메모리와 limit 범위 내에서 가능 Limit 일정 기간의 CPU 사용 시간 상한 메모리 사용량 상한 경쟁·부족 시 동작 CPU 시간을 나누어 지연 증가; limit 도달 시 throttling 컨테이너 OOM 종료 또는 노드 압박에 따른 Pod eviction 가능 📌 핵심 정리 → 다음 주제: QoS Requests에 맞춰 배치됐다고 모든 limit을 동시에 쓸 수 있는 것은 아닙니다. 다음 QoS 주제에서는 requests와 limits의 설정 조합으로 Pod가 어떻게 분류되는지 연결해 봅니다. 메모리 압박 시 처리에는 실제 사용량·requests·Pod 우선순위도 관여하므로, QoS 이름만으로 결과를 단정하면 안 됩니다. 공식 문서: 요청량 기반 배치·자원 초과 사용 · 노드 압박과 eviction · Pod QoS",
       "url": "lecture_note/kubernetes.html#k8s-resource-overcommit"
@@ -908,7 +924,7 @@
     {
       "course": "kubernetes",
       "courseTitle": "Kubernetes 기초",
-      "number": 26,
+      "number": 28,
       "title": "Pod QoS: 세 가지 클래스",
       "text": "17 — Pod QoS 🏷️ Requests·Limits에서 QoS로 QoS는 Quality of Service 의 약자입니다. 기본적인 컨테이너별 설정에서는 CPU·메모리 requests와 limits의 조합으로 Pod 전체의 QoS 클래스 가 결정됩니다. 자원 압박에 대한 동작을 이해하는 단서이며, 서비스 응답 속도나 무중단을 보장하는 등급은 아닙니다. 세 가지 클래스 비교 클래스 조건 예시 Guaranteed 모든 컨테이너에 CPU·메모리 request와 limit이 있고, 각 자원의 request = limit CPU 100m / 100m, 메모리 64Mi / 64Mi BestEffort 모든 컨테이너에 CPU·메모리 request와 limit이 모두 없음 resources 생략 Burstable 위 두 조건에 해당하지 않음 CPU 100m / 200m, 메모리 32Mi / 64Mi 일반 앱 컨테이너와 init container에 적용하는 기본 규칙입니다. 컨테이너 하나만 Guaranteed 조건을 만족해도 충분한 것은 아닙니다. 자원을 지정할 수 없는 ephemeral container는 이 조건의 대상이 아닙니다. 최소 예시: qos-demo.yaml 각 Pod는 컨테이너 하나로 구성됩니다. 세 예시를 한 파일로 저장하며, 앱은 대기만 합니다. 메모리 부족을 의도적으로 발생시키는 실습은 아닙니다. apiVersion: v1 kind: Pod metadata: name: qos-guaranteed namespace: default spec: containers: - name: app image: busybox:1.37 command: [\"sh\", \"-c\", \"sleep 3600\"] resources: requests: {cpu: \"100m\", memory: \"64Mi\"} limits: {cpu: \"100m\", memory: \"64Mi\"} --- apiVersion: v1 kind: Pod metadata: name: qos-besteffort namespace: default spec: containers: - name: app image: busybox:1.37 command: [\"sh\", \"-c\", \"sleep 3600\"] --- apiVersion: v1 kind: Pod metadata: name: qos-burstable namespace: default spec: containers: - name: app image: busybox:1.37 command: [\"sh\", \"-c\", \"sleep 3600\"] resources: requests: {cpu: \"100m\", memory: \"32Mi\"} limits: {cpu: \"200m\", memory: \"64Mi\"} kubectl apply -f qos-demo.yaml kubectl get pod qos-guaranteed qos-besteffort qos-burstable -n default -o custom-columns=NAME:.metadata.name,QOS:.status.qosClass kubectl get pod qos-guaranteed -n default -o yaml 기존 Minikube 실습의 default 네임스페이스 기준입니다. LimitRange의 기본값이나 자동 주입된 사이드카가 있으면 실제 설정·분류가 달라질 수 있고, ResourceQuota 등 정책에 따라 생성이 거부될 수도 있습니다. limit만 지정하면 request가 같은 값으로 보완될 수 있으므로, 제출한 YAML뿐 아니라 생성된 Pod의 설정과 status.qosClass 를 확인합니다. 확장 기능: Pod 수준 자원을 사용하는 경우 PodLevelResources 를 지원·활성화한 클러스터의 spec.resources 는 Pod 전체의 자원 예산입니다. 이 경우 Pod 수준 CPU·메모리 request/limit을 기준으로 QoS를 결정하는 별도 규칙이 적용되므로 위의 컨테이너별 표만으로 판단하지 않습니다. 예를 들어 Pod 수준에서 두 자원의 request와 limit이 각각 같으면, 모든 컨테이너에 개별 값을 적지 않아도 Guaranteed가 될 수 있습니다. 본문의 YAML은 이 기능을 사용하지 않습니다. 설치 버전과 기능 설정은 공식 문서에서 확인합니다. 📌 핵심 정리 QoS는 Pod의 자원 설정을 분류한 결과입니다. 앞 절의 resource-demo는 requests와 limits가 다르므로 Burstable 입니다. 다음 절에서는 이 분류와 실제 종료·퇴거 판단을 구분합니다. 공식 문서: QoS 개념 · 기본 분류와 예제 · Pod 수준 자원과 QoS",
       "url": "lecture_note/kubernetes.html#k8s-qos"
@@ -916,7 +932,7 @@
     {
       "course": "kubernetes",
       "courseTitle": "Kubernetes 기초",
-      "number": 27,
+      "number": 29,
       "title": "메모리 부족: OOM과 Eviction",
       "text": "18 — OOM과 Eviction 🧠 무엇이, 누구에 의해 종료됐을까요? OOM(Out Of Memory) 과 eviction(퇴거) 은 구분해야 합니다. 원인을 알아야 컨테이너 상한, 애플리케이션, 노드 용량 중 무엇을 고칠지 결정할 수 있습니다. 아래 설명은 기존 실습의 Linux 노드 기준입니다. 상황 판단 주체·동작 확인할 단서 컨테이너 cgroup OOM 메모리 limit에 따른 제한 안에서 할당을 충족하지 못하면 커널이 프로세스를 종료할 수 있음 컨테이너까지 종료되면 OOMKilled로 나타날 수 있음. 노드 전체에 여유가 있어도 발생 가능 시스템 OOM 노드 전체 메모리가 부족하면 커널 OOM Killer가 프로세스를 선택해 종료 노드·커널 로그와 컨테이너 상태를 함께 확인. 자기 limit 미만이어도 영향 가능 Node-pressure eviction kubelet이 메모리 압박 등을 감지해 자원을 회수하려고 Pod를 퇴거 Pod의 Failed / Evicted 상태·이유와 이벤트, 노드 MemoryPressure 확인 QoS가 높으면 안전할까요? 일반적으로 BestEffort가 취약하고 Guaranteed가 상대적으로 보호 됩니다. 그러나 Guaranteed도 자신의 메모리 limit에 따른 OOM이나 시스템 자원 부족에 따른 퇴거에서 면제되지 않습니다. kubelet의 메모리 퇴거 판단: requests 초과 여부, Pod Priority, request 대비 사용량 등을 고려합니다. QoS 클래스 이름을 고정된 퇴거 순서로 사용하지 않습니다. 커널의 시스템 OOM 판단: 프로세스의 메모리 사용량과 oom_score_adj 같은 보정값이 영향을 줍니다. kubelet이 QoS 등에 따라 이 값을 설정하지만, 이는 kubelet의 eviction 순위와 다른 판단입니다. 종료 뒤의 복구도 다릅니다 OOM · 프로세스 종료 컨테이너가 종료됐는지 확인합니다. kubelet · 재시작 판단 restartPolicy 등에 따릅니다. 동일 Pod · 컨테이너 재시작 Always / OnFailure 조건에 따라 재시작할 수 있고, Never이면 재시작하지 않습니다. Eviction · Pod 종료 퇴거된 Pod가 그대로 다시 실행되는 것은 아닙니다. 컨트롤러 · 원하는 수 유지 Deployment 등의 컨트롤러가 대체 생성을 담당합니다. 새 Pod · 다시 배치 스케줄러가 배치합니다. 독립적으로 만든 Pod에는 자동 대체를 맡을 컨트롤러가 없습니다. 예시: Guaranteed Pod도 limit 64Mi에서 앱 메모리가 계속 증가하면 OOM을 겪을 수 있습니다. 반면 노드 압박으로 Deployment의 Pod가 퇴거되면 새 Pod가 생성됩니다. 두 경우 모두 메모리 누수나 용량 부족을 해결하지 않으면 문제가 반복될 수 있습니다. 📌 핵심 정리 커널 OOM은 프로세스 종료, kubelet eviction은 Pod 퇴거입니다. CPU 부족 자체가 OOMKilled를 일으키지는 않습니다. 컨테이너 재시작과 새 Pod 생성도 구분합니다. 공식 문서: 메모리 limit 적용 · 퇴거 판단·시스템 OOM · 컨테이너 재시작과 Pod 수명",
       "url": "lecture_note/kubernetes.html#k8s-memory-pressure"
@@ -924,7 +940,7 @@
     {
       "course": "kubernetes",
       "courseTitle": "Kubernetes 기초",
-      "number": 28,
+      "number": 30,
       "title": "메모리 장애 점검 순서",
       "text": "19 — 메모리 장애 점검 🔎 상태 → 로그 → 사용량 → 원인 아래의 resource-demo 와 컨테이너 app 은 앞 절의 예제 이름입니다. 실제 장애를 조사할 때는 문제가 발생한 Pod·컨테이너 이름과 네임스페이스 로 바꿉니다. 1. 종료 상태와 이벤트부터 확인 kubectl describe pod resource-demo -n default kubectl get events -n default --field-selector involvedObject.kind=Pod,involvedObject.name=resource-demo --sort-by=.metadata.creationTimestamp kubectl get pod resource-demo -n default -o wide State , Last State , 종료 이유, 재시작 횟수와 이벤트를 봅니다. OOMKilled 만으로 limit 초과인지 시스템 OOM인지 단정하지 않습니다. 종료 코드 137만으로도 OOM을 확정할 수 없습니다. Pod가 Evicted라면 퇴거 메시지와 당시 노드 상태를 확인합니다. 2. 직전에 종료된 컨테이너의 로그 확인 kubectl logs resource-demo -n default -c app --previous --previous 는 같은 Pod 안에서 이전에 종료된 해당 컨테이너 인스턴스의 로그입니다. 이전 인스턴스가 없거나 로그가 보존되지 않았으면 조회되지 않습니다. 대체 생성된 새 Pod에서 옛 Pod의 로그를 가져오는 명령은 아닙니다. 3. Pod 사용량과 노드 여유를 함께 확인 kubectl top pod resource-demo -n default --containers kubectl top node kubectl get nodes # NODE_NAME을 1단계에서 확인한 실제 노드 이름으로 바꿉니다. kubectl describe node NODE_NAME kubectl get events -A --field-selector involvedObject.kind=Node --sort-by=.metadata.creationTimestamp kubectl top 에는 Metrics Server 등 리소스 메트릭 제공 구성요소가 필요합니다. Minikube도 활성화 여부를 확인해야 합니다. 최근 측정값이므로 종료 직전의 순간 최대 사용량은 놓칠 수 있습니다. 모니터링 이력과 노드·커널 로그를 함께 보며, 노드 로그 접근 방식은 운영 환경과 권한에 따라 다릅니다. 4. 확인한 원인에 맞춰 대응 확인한 원인 대응 메모리 누수·과도한 캐시 앱의 메모리 증가 추세, 힙·캐시 설정을 점검하고 수정합니다. limit만 높이면 재발을 늦출 뿐일 수 있습니다. 정상 사용량과 설정 불일치 실측 사용량과 순간 증가분을 고려해 requests/limits를 조정합니다. request는 배치에도 영향을 주므로 노드 여유를 함께 확인합니다. 노드 용량·배치 문제 allocatable, requests 합계, 실제 동시 사용량, 시스템 예약분을 점검합니다. 과도한 밀집을 줄이거나 노드 용량을 늘립니다. 오브젝트 원하는 상태를 선언합니다. 스토리지 Pod → PVC → PV로 영구 저장소를 연결합니다. 자원 관리 requests로 배치하고 limits로 상한을 설정합니다. QoS · 진단 분류를 확인하고 OOM·퇴거의 원인을 구분합니다. 📌 핵심 정리 QoS 이름만 보고 limit을 올리지 말고 종료 주체·범위와 실제 사용량 부터 확인합니다. Pod 종료·퇴거는 PVC 삭제와 다릅니다. PV의 Reclaim Policy를 OOM 복구 정책으로 해석하지 않습니다. 공식 문서: Pod 디버깅 · 이전 컨테이너 로그 · top과 메트릭 요구사항",
       "url": "lecture_note/kubernetes.html#k8s-memory-troubleshooting"
@@ -932,10 +948,10 @@
     {
       "course": "kubernetes",
       "courseTitle": "Kubernetes 기초",
-      "number": 29,
+      "number": 31,
       "title": "Kubernetes 핵심 정리",
       "text": "17 — Kubernetes 핵심 정리 ⎈ 🎯 Kubernetes 핵심 정리 1. Kubernetes란? 컨테이너 오케스트레이션 플랫폼 자동화된 배포, 스케일링, 관리 고가용성 및 자가 치유 2. 핵심 리소스 Pod 가장 작은 배포 단위, 하나 이상의 컨테이너 그룹 Deployment Stateless 애플리케이션 배포 및 관리 Service Pod에 대한 안정적인 네트워크 엔드포인트 Ingress HTTP/HTTPS 라우팅 및 SSL 종료 PV · PVC · StorageClass 스토리지를 나타내는 PV, 사용 요청인 PVC, 동적 생성 방식과 정책을 정하는 StorageClass 3. 기초 설계 원칙 ✅ 선언적 설정 (YAML 파일을 Git으로 관리) ✅ 롤링 업데이트 전략 사용 ✅ Pod에 직접 접근하지 않고 Service를 통해 연결 ✅ 상태 데이터는 PVC로 연결한 볼륨 등 실행 수명과 분리된 스토리지에 저장 ✅ PVC 삭제 전에 PV의 Reclaim Policy와 데이터 백업 확인 4. 학습 로드맵 기초: Pod, Deployment, Service 오브젝트·스토리지: API 오브젝트 → PV·PVC → Reclaim Policy → 동적 프로비저닝·StorageClass 네트워킹: Service, Ingress 실무: ConfigMap, Secret, Requests/Limits·Overcommit, QoS·OOM·Eviction, 상태 확인, 로그 분석, 장애 진단 🚀 실습 환경 추천 Minikube, kind 또는 Docker Desktop의 Kubernetes에서 예제를 직접 적용해 보세요.",
-      "url": "lecture_note/kubernetes.html#slide-29"
+      "url": "lecture_note/kubernetes.html#slide-31"
     },
     {
       "course": "linux",

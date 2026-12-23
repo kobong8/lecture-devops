@@ -1342,63 +1342,99 @@
             </div>
         </section>
 
-        <section class="slide storage-slide" data-title="같은 웹 서비스, 세 가지 배치 구조">
-            <div class="slide-label">04 — 같은 웹 서비스, 세 가지 배치 구조</div>
-            <h1><span class="emoji">⎈</span>같은 웹 서비스, 세 가지 배치 구조</h1>
-            <p>같은 웹 이미지로 복제본 두 개를 실행한 모습입니다. <strong>서버 A가 꺼진 뒤</strong> 각 도구가 어떻게 대응하는지 비교해 보세요.</p>
+        <section class="slide storage-slide" data-title="쇼핑몰이 성장한다면?">
+            <div class="slide-label">04 — 쇼핑몰이 성장한다면?</div>
+            <h1><span class="emoji">⎈</span>쇼핑몰이 성장한다면?</h1>
+            <p>같은 쇼핑몰이라도 운영할 때 고민하는 문제는 달라집니다. 아래 숫자는 가상의 동시 접속자 수입니다.</p>
             <div class="web-layout">
                 <div>
-                    <strong>Docker Compose</strong>
-                    <div class="web-control">docker compose up</div>
+                    <strong>개점 첫날 · 50명</strong>
+                    <div class="web-control">Docker Compose</div>
                     <div class="web-hosts">
-                        <span>서버 A<br>컨테이너 ① · ②</span>
-                        <span>서버 B<br>관리 대상 밖</span>
+                        <span>서버 1대<br>웹 화면 · 주문 처리 · 데이터베이스</span>
                     </div>
-                    A가 꺼지면 두 개가 모두 멈춥니다. B에서 실행하려면 별도의 조치가 필요합니다.
+                    혼자 운영하는 가게입니다. 상품 화면부터 주문 저장까지 필요한 프로그램을 명령 한 줄로 함께 실행합니다. 이 서버가 꺼지면 가게도 문을 닫습니다.
                 </div>
                 <div>
-                    <strong>Docker Swarm</strong>
-                    <div class="web-control">Manager</div>
+                    <strong>주문 증가 · 500명</strong>
+                    <div class="web-control">Docker Swarm · 관리 서버 1대</div>
                     <div class="web-hosts">
-                        <span>서버 A<br>태스크 ①</span>
-                        <span>서버 B<br>태스크 ②</span>
+                        <span>작업 서버 A<br>웹 · 주문</span>
+                        <span>작업 서버 B<br>웹 · 주문</span>
                     </div>
-                    Manager가 서비스의 복제본 수를 맞추기 위해 B에 새 태스크를 배치합니다. 태스크 하나가 컨테이너 하나를 실행합니다.
+                    두 서버가 요청을 나눠 받습니다. A가 꺼지면 관리 서버가 B에 프로그램을 다시 띄웁니다. B에 여유 공간과 처리 능력이 있어야 합니다.
                 </div>
                 <div>
-                    <strong>Kubernetes</strong>
-                    <div class="web-control">Control Plane</div>
+                    <strong>할인 행사 · 1,000 → 10,000명</strong>
+                    <div class="web-control">Kubernetes · 작업 서버 5대</div>
                     <div class="web-hosts">
-                        <span>서버 A<br>Pod ①</span>
-                        <span>서버 B<br>Pod ②</span>
+                        <span>평소<br>웹 2개</span>
+                        <span>행사 중<br>웹 6개</span>
                     </div>
-                    Deployment가 관리하는 복제본이 부족해지면 대체 Pod가 생성되고 스케줄러가 B를 선택합니다. Pod는 컨테이너를 담는 배치 단위입니다.
+                    상품 조회가 몰리면 CPU 사용률에 따라 웹 프로그램만 더 띄우도록 설정합니다. 행사가 끝나면 다시 줄입니다. 여기서 늘어난 것은 프로그램 수입니다.
                 </div>
             </div>
-            <p class="storage-note">관리 시스템은 정상이고 B에는 두 개를 실행할 자원이 있다고 가정합니다. Compose는 A에 연결해 실행하며, Swarm과 Kubernetes의 초기 배치는 설정과 자원 상황에 따라 달라집니다.</p>
+            <p class="storage-note">두 번째와 세 번째 예시는 주문 데이터를 별도 데이터베이스에 저장합니다. 세 도구를 순서대로 도입할 필요는 없습니다.</p>
         </section>
 
-        <section class="slide storage-slide" data-title="Docker Compose vs Docker Swarm vs Kubernetes">
-            <div class="slide-label">05 — Docker Compose vs Docker Swarm vs Kubernetes</div>
-            <h1><span class="emoji">⎈</span>Docker Compose vs Docker Swarm vs Kubernetes</h1>
-            <div class="storage-table-wrap web-compare" role="region" aria-label="세 도구의 기능 비교" tabindex="0">
+        <section class="slide storage-slide" data-title="어떤 기술을 선택해야 할까?">
+            <div class="slide-label">05 — 어떤 기술을 선택해야 할까?</div>
+            <h1><span class="emoji">⎈</span>어떤 기술을 선택해야 할까?</h1>
+            <p>먼저 <strong>우리 팀이 자동으로 처리하고 싶은 일</strong>을 고르세요. 인원과 서버 대수는 이해를 돕기 위한 가상 사례입니다.</p>
+            <div class="storage-table-wrap web-compare" role="region" aria-label="어떤 기술을 선택해야 할까?" tabindex="0">
                 <table>
                     <thead><tr><th scope="col">비교 항목</th><th scope="col">Docker Compose</th><th scope="col">Docker Swarm</th><th scope="col">Kubernetes (K8s)</th></tr></thead>
                     <tbody>
-                    <tr><th scope="row">관리 범위</th><td>Docker 호스트 한 대</td><td>Docker Engine의 Swarm 모드로 구성한 클러스터</td><td>단일 또는 다중 노드 클러스터</td></tr>
-                    <tr><th scope="row">설정 파일</th><td>compose.yaml</td><td>스택용 Compose 파일(기존 v3 형식)</td><td>리소스 매니페스트(YAML 등)</td></tr>
-                    <tr><th scope="row">배포 명령</th><td>docker compose up -d</td><td>docker stack deploy -c stack.yml web</td><td>kubectl apply -f web.yaml</td></tr>
-                    <tr><th scope="row">수동 확장</th><td>up --scale web=3</td><td>서비스 복제본 수 변경</td><td>Deployment 복제본 수 변경</td></tr>
-                    <tr><th scope="row">부하 기반 확장</th><td>외부 도구 필요</td><td>외부 도구 필요</td><td>HPA로 조절(지표 수집 필요)</td></tr>
-                    <tr><th scope="row">호스트 장애</th><td>다른 서버로 자동 재배치하지 않음</td><td>대체 태스크 배치</td><td>컨트롤러가 대체 Pod 생성</td></tr>
-                    <tr><th scope="row">요청 분산</th><td>별도 프록시 등 구성</td><td>라우팅 메시 등 제공</td><td>Service로 여러 Pod에 분산</td></tr>
-                    <tr><th scope="row">순차 업데이트</th><td>별도 절차 필요</td><td>서비스 업데이트 정책</td><td>Deployment의 RollingUpdate</td></tr>
-                    <tr><th scope="row">초기 구성</th><td>간단함</td><td>클러스터 구성 필요</td><td>상대적으로 복잡함</td></tr>
-                    <tr><th scope="row">활용 예</th><td>개발 환경, 단일 서버 운영</td><td>Docker 기반 다중 서버 운영</td><td>서비스별 확장·배포 정책이 필요한 환경</td></tr>
+                        <tr><th scope="row">운영 목표</th><td>한 번에 여러 프로그램 실행</td><td>서버가 꺼져도 다른 서버에서 복구</td><td>서비스별로 확장과 배포를 자동화</td></tr>
+                        <tr><th scope="row">프로젝트 예시</th><td>소규모 개인 쇼핑몰</td><td>중규모 온라인 매장</td><td>중·대규모 쇼핑 플랫폼</td></tr>
+                        <tr><th scope="row">동시 접속 예시</th><td>10~100명</td><td>100~1,000명</td><td>1,000~수만 명</td></tr>
+                        <tr><th scope="row">서버 구성 예시</th><td>1대</td><td>관리 1대 + 작업 2대</td><td>작업 5대 이상 + 별도 관리 시스템</td></tr>
+                        <tr><th scope="row">운영 인력 예시</th><td>개발자 한 명</td><td>소규모 개발팀</td><td>개발팀과 인프라 운영팀</td></tr>
+                        <tr><th scope="row">설치와 학습</th><td>한 컴퓨터에서 시작하기 쉬움</td><td>서버를 묶고 역할을 나누는 방법을 배움</td><td>배포, 네트워크, 권한 등 배울 항목이 많음</td></tr>
+                        <tr><th scope="row">비용을 좌우하는 것</th><td>서버 한 대의 사양</td><td>서버 수와 복구용 여유 자원</td><td>사용 자원과 관리 서비스 요금</td></tr>
                     </tbody>
                 </table>
             </div>
-            <p class="storage-note">한 서버에서 여러 서비스를 함께 실행하면 충분할 때는 Compose가 간편합니다. 서버 장애에도 복제본 수를 유지하려면 Swarm이나 Kubernetes를 고려하세요. Kubernetes의 HPA는 CPU 사용률 같은 지표에 따라 목표 복제본 수까지 바꿉니다.</p>
+            <p class="storage-note">접속자 수만으로 서버 대수를 정할 수 없습니다. 100명이 동시에 결제할 때가 1,000명이 상품 설명을 읽을 때보다 바쁠 수 있습니다. 실제 요청을 흉내 내며 응답 시간을 측정하세요. 연습할 때는 세 도구 모두 컴퓨터 한 대로 시작할 수 있습니다.</p>
+        </section>
+
+        <section class="slide storage-slide" data-title="서버가 고장 나면 어떻게 될까?">
+            <div class="slide-label">06 — 서버가 고장 나면 어떻게 될까?</div>
+            <h1><span class="emoji">⎈</span>서버가 고장 나면 어떻게 될까?</h1>
+            <p>쇼핑몰 화면이 멈췄습니다. <strong>웹 프로그램만 종료됐을 때</strong>와 <strong>컴퓨터 전원이 꺼졌을 때</strong>의 차이를 살펴보세요.</p>
+            <div class="storage-table-wrap web-compare" role="region" aria-label="서버가 고장 나면 어떻게 될까?" tabindex="0">
+                <table>
+                    <thead><tr><th scope="col">비교 항목</th><th scope="col">Docker Compose</th><th scope="col">Docker Swarm</th><th scope="col">Kubernetes (K8s)</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">프로그램 하나가 종료되면?</th><td>재시작 설정에 따라 다시 실행</td><td>필요한 수만큼 다시 실행</td><td>설정에 따라 컨테이너를 재시작</td></tr>
+                        <tr><th scope="row">서버 한 대가 꺼지면?</th><td>운영자가 다른 서버에서 실행</td><td>다른 서버에 자동으로 다시 배치</td><td>다른 서버에 대체 프로그램 배치</td></tr>
+                        <tr><th scope="row">주문이 몰리면?</th><td>운영자가 실행 개수를 늘림</td><td>운영자가 목표 개수를 늘림</td><td>설정하면 CPU 사용률 등에 따라 자동으로 늘림</td></tr>
+                        <tr><th scope="row">행사가 끝나면?</th><td>직접 줄임</td><td>직접 줄임</td><td>같은 설정으로 자동 축소 가능</td></tr>
+                        <tr><th scope="row">요청을 나누려면?</th><td>요청을 전달할 프로그램을 따로 구성</td><td>내장 기능으로 여러 복제본에 분산</td><td>Service를 설정해 여러 복제본에 분산</td></tr>
+                        <tr><th scope="row">새 버전을 배포하면?</th><td>중단을 피하려면 별도 구성 필요</td><td>조금씩 교체하도록 설정 가능</td><td>새 버전이 준비되면 기존 버전을 순차 교체</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="storage-note">자동 복구에는 정상적인 관리 시스템과 여유 자원이 필요합니다. 순차 교체 중에도 주문을 받으려면 여러 복제본을 두고 새 버전이 요청을 받을 준비가 됐는지 확인해야 합니다.</p>
+        </section>
+
+        <section class="slide storage-slide" data-title="Docker Compose vs Docker Swarm vs Kubernetes">
+            <div class="slide-label">07 — Docker Compose vs Docker Swarm vs Kubernetes</div>
+            <h1><span class="emoji">⎈</span>Docker Compose vs Docker Swarm vs Kubernetes</h1>
+            <p><strong>웹 프로그램 두 개를 유지한다면?</strong> 앞에서 본 사례를 설정 파일과 명령어에 연결해 봅시다.</p>
+            <div class="storage-table-wrap web-compare" role="region" aria-label="Docker Compose vs Docker Swarm vs Kubernetes" tabindex="0">
+                <table>
+                    <thead><tr><th scope="col">비교 항목</th><th scope="col">Docker Compose</th><th scope="col">Docker Swarm</th><th scope="col">Kubernetes (K8s)</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">한 문장으로 기억하기</th><td>한 서버에서 함께 실행</td><td>여러 서버에 나눠 실행하고 복구</td><td>배치와 복구에 더해 부하에 맞춰 확장 가능</td></tr>
+                        <tr><th scope="row">무엇을 두 개 띄울까?</th><td>웹 컨테이너 두 개</td><td>컨테이너를 하나씩 실행하는 작업(Task) 두 개</td><td>컨테이너를 묶는 단위인 Pod 두 개</td></tr>
+                        <tr><th scope="row">어디에 적을까?</th><td>compose.yaml</td><td>Swarm용 stack.yml</td><td>배포 설정을 담은 web.yaml</td></tr>
+                        <tr><th scope="row">어떻게 실행할까?</th><td>docker compose up -d</td><td>docker stack deploy -c stack.yml shop</td><td>kubectl apply -f web.yaml</td></tr>
+                        <tr><th scope="row">목표 개수는 누가 바꿀까?</th><td>운영자</td><td>운영자</td><td>운영자 또는 자동 확장 기능(HPA)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="storage-note">명령은 각각 설정 파일에 웹 복제본 두 개를 지정한 예입니다. HPA는 CPU 사용률 같은 측정값을 보고 Pod의 목표 개수를 바꿉니다. 사용하려면 지표를 수집하고 확장 기준을 설정해야 합니다.</p>
         </section>
 
         <!-- Docker와 Kubernetes -->

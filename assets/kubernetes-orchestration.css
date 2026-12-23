@@ -21,8 +21,7 @@
 .web-control { margin-top: 12px; color: var(--accent2); font-weight: 700; }
 .web-hosts { grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px; }
 .web-hosts span::before { content: "↓"; display: block; color: var(--accent2); }
-.web-layout > div:first-child .web-hosts span:last-child { border-style: dashed; }
-.web-layout > div:first-child .web-hosts span:last-child::before { content: "—"; }
+.web-layout > div:first-child .web-hosts { grid-template-columns: 1fr; }
 .storage-slide .web-compare table { min-width: 720px; }
 .web-compare table :is(td, th) { font-size: 15px; padding: 8px 10px; line-height: 1.45; }
 @media (max-width: 1050px) {

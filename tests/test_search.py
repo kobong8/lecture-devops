@@ -13,7 +13,7 @@ class SearchIndexTests(unittest.TestCase):
 
     def test_all_lectures_and_links(self):
         data = build_index()['entries']
-        self.assertEqual(len(data), 158)
+        self.assertEqual(len(data), 161)
         self.assertEqual(len({entry['course'] for entry in data}), 8)
         self.assertEqual(len({entry['url'] for entry in data}), len(data))
         for entry in data:

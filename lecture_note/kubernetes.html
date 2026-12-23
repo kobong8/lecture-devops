@@ -1152,6 +1152,7 @@
 <script defer src="../assets/analytics.js"></script>
 <link rel="stylesheet" href="../assets/devops-design.css">
 <link rel="stylesheet" href="../assets/kubernetes-storage.css">
+<link rel="stylesheet" href="../assets/kubernetes-orchestration.css">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../assets/kobong-presentation.css">
 <script defer src="../assets/kobong-presentation.js"></script>
@@ -1324,7 +1325,83 @@
         </section>
 
 
-        <!-- Slide 3: Docker와 Kubernetes -->
+        <section class="slide storage-slide" data-title="컨테이너 오케스트레이션이란?">
+            <div class="slide-label">03 — 컨테이너 오케스트레이션이란?</div>
+            <h1><span class="emoji">⎈</span>컨테이너 오케스트레이션이란?</h1>
+            <p>Docker Compose로 한 서버에서 웹 컨테이너 두 개를 실행했습니다. 하나가 멈추면 재시작 정책으로 다시 띄울 수 있습니다. 그런데 <strong>서버 자체가 꺼지면</strong> 누가 다른 서버에서 웹을 실행할까요?</p>
+            <p><span class="keyword">컨테이너 오케스트레이션</span>은 여러 서버를 하나의 묶음(클러스터)으로 관리하며, 컨테이너를 배치하고 실행 상태를 확인해 사용자가 정한 목표를 유지하는 작업입니다.</p>
+            <h2>목표는 웹 서버 두 개를 계속 실행하는 것</h2>
+            <ol class="storage-flow">
+                <li><strong>① 배치</strong>웹 복제본을 두 개로 지정합니다. 이 예에서는 서버 A와 B에 하나씩 배치됩니다.</li>
+                <li><strong>② 감지</strong>서버 A가 꺼집니다. 장애를 확인한 관리 시스템이 목표 두 개와 현재 한 개의 차이를 감지합니다.</li>
+                <li><strong>③ 복구</strong>서버 B에 여유가 있으면 같은 이미지로 하나를 새로 실행합니다. 준비가 끝나면 다시 두 개가 요청을 받습니다.</li>
+            </ol>
+            <div class="highlight-box">
+                <h3>서버 B의 메모리가 부족하다면?</h3>
+                <p>새 복제본은 배치될 때까지 기다립니다. 자동 복구에도 여유 자원이 필요합니다. 서버 A의 로컬 파일도 자동으로 복사되지 않습니다.</p>
+            </div>
+        </section>
+
+        <section class="slide storage-slide" data-title="같은 웹 서비스, 세 가지 배치 구조">
+            <div class="slide-label">04 — 같은 웹 서비스, 세 가지 배치 구조</div>
+            <h1><span class="emoji">⎈</span>같은 웹 서비스, 세 가지 배치 구조</h1>
+            <p>같은 웹 이미지로 복제본 두 개를 실행한 모습입니다. <strong>서버 A가 꺼진 뒤</strong> 각 도구가 어떻게 대응하는지 비교해 보세요.</p>
+            <div class="web-layout">
+                <div>
+                    <strong>Docker Compose</strong>
+                    <div class="web-control">docker compose up</div>
+                    <div class="web-hosts">
+                        <span>서버 A<br>컨테이너 ① · ②</span>
+                        <span>서버 B<br>관리 대상 밖</span>
+                    </div>
+                    A가 꺼지면 두 개가 모두 멈춥니다. B에서 실행하려면 별도의 조치가 필요합니다.
+                </div>
+                <div>
+                    <strong>Docker Swarm</strong>
+                    <div class="web-control">Manager</div>
+                    <div class="web-hosts">
+                        <span>서버 A<br>태스크 ①</span>
+                        <span>서버 B<br>태스크 ②</span>
+                    </div>
+                    Manager가 서비스의 복제본 수를 맞추기 위해 B에 새 태스크를 배치합니다. 태스크 하나가 컨테이너 하나를 실행합니다.
+                </div>
+                <div>
+                    <strong>Kubernetes</strong>
+                    <div class="web-control">Control Plane</div>
+                    <div class="web-hosts">
+                        <span>서버 A<br>Pod ①</span>
+                        <span>서버 B<br>Pod ②</span>
+                    </div>
+                    Deployment가 관리하는 복제본이 부족해지면 대체 Pod가 생성되고 스케줄러가 B를 선택합니다. Pod는 컨테이너를 담는 배치 단위입니다.
+                </div>
+            </div>
+            <p class="storage-note">관리 시스템은 정상이고 B에는 두 개를 실행할 자원이 있다고 가정합니다. Compose는 A에 연결해 실행하며, Swarm과 Kubernetes의 초기 배치는 설정과 자원 상황에 따라 달라집니다.</p>
+        </section>
+
+        <section class="slide storage-slide" data-title="Docker Compose vs Docker Swarm vs Kubernetes">
+            <div class="slide-label">05 — Docker Compose vs Docker Swarm vs Kubernetes</div>
+            <h1><span class="emoji">⎈</span>Docker Compose vs Docker Swarm vs Kubernetes</h1>
+            <div class="storage-table-wrap web-compare" role="region" aria-label="세 도구의 기능 비교" tabindex="0">
+                <table>
+                    <thead><tr><th scope="col">비교 항목</th><th scope="col">Docker Compose</th><th scope="col">Docker Swarm</th><th scope="col">Kubernetes (K8s)</th></tr></thead>
+                    <tbody>
+                    <tr><th scope="row">관리 범위</th><td>Docker 호스트 한 대</td><td>Docker Engine의 Swarm 모드로 구성한 클러스터</td><td>단일 또는 다중 노드 클러스터</td></tr>
+                    <tr><th scope="row">설정 파일</th><td>compose.yaml</td><td>스택용 Compose 파일(기존 v3 형식)</td><td>리소스 매니페스트(YAML 등)</td></tr>
+                    <tr><th scope="row">배포 명령</th><td>docker compose up -d</td><td>docker stack deploy -c stack.yml web</td><td>kubectl apply -f web.yaml</td></tr>
+                    <tr><th scope="row">수동 확장</th><td>up --scale web=3</td><td>서비스 복제본 수 변경</td><td>Deployment 복제본 수 변경</td></tr>
+                    <tr><th scope="row">부하 기반 확장</th><td>외부 도구 필요</td><td>외부 도구 필요</td><td>HPA로 조절(지표 수집 필요)</td></tr>
+                    <tr><th scope="row">호스트 장애</th><td>다른 서버로 자동 재배치하지 않음</td><td>대체 태스크 배치</td><td>컨트롤러가 대체 Pod 생성</td></tr>
+                    <tr><th scope="row">요청 분산</th><td>별도 프록시 등 구성</td><td>라우팅 메시 등 제공</td><td>Service로 여러 Pod에 분산</td></tr>
+                    <tr><th scope="row">순차 업데이트</th><td>별도 절차 필요</td><td>서비스 업데이트 정책</td><td>Deployment의 RollingUpdate</td></tr>
+                    <tr><th scope="row">초기 구성</th><td>간단함</td><td>클러스터 구성 필요</td><td>상대적으로 복잡함</td></tr>
+                    <tr><th scope="row">활용 예</th><td>개발 환경, 단일 서버 운영</td><td>Docker 기반 다중 서버 운영</td><td>서비스별 확장·배포 정책이 필요한 환경</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="storage-note">한 서버에서 여러 서비스를 함께 실행하면 충분할 때는 Compose가 간편합니다. 서버 장애에도 복제본 수를 유지하려면 Swarm이나 Kubernetes를 고려하세요. Kubernetes의 HPA는 CPU 사용률 같은 지표에 따라 목표 복제본 수까지 바꿉니다.</p>
+        </section>
+
+        <!-- Docker와 Kubernetes -->
         <section class="slide" data-title="Docker와 Kubernetes의 관계">
     <div class="slide-label">03 — Docker와 Kubernetes의 관계</div>
             <h1><span class="emoji">⎈</span>Docker와 Kubernetes의 관계</h1>

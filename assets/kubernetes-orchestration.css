@@ -1,0 +1,30 @@
+.web-layout, .web-hosts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+.web-layout > div {
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent2);
+    background: var(--card-bg);
+    font-size: 15px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+.web-layout strong { font-size: 18px; color: var(--accent); }
+.web-control, .web-hosts span {
+    text-align: center;
+    border: 1px solid var(--border);
+    padding: 8px 4px;
+}
+.web-control { margin-top: 12px; color: var(--accent2); font-weight: 700; }
+.web-hosts { grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px; }
+.web-hosts span::before { content: "↓"; display: block; color: var(--accent2); }
+.web-layout > div:first-child .web-hosts span:last-child { border-style: dashed; }
+.web-layout > div:first-child .web-hosts span:last-child::before { content: "—"; }
+.storage-slide .web-compare table { min-width: 720px; }
+.web-compare table :is(td, th) { font-size: 15px; padding: 8px 10px; line-height: 1.45; }
+@media (max-width: 1050px) {
+    .web-layout { grid-template-columns: 1fr; }
+}

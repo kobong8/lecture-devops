@@ -901,10 +901,10 @@
       .diag-copy-text { font-size: 14px; color: var(--text-muted); }
 
       html.light .diag-container {
-        --diag-warn: #d97706;
+        --diag-warn: #894000;
         --diag-warn-bg: rgba(217,119,6,0.04);
         --diag-warn-border: rgba(217,119,6,0.35);
-        --diag-warn-item: #b45309;
+        --diag-warn-item: #894000;
         --diag-warn-item-bg: rgba(217,119,6,0.12);
         --diag-warn-item-border: rgba(217,119,6,0.25);
         --diag-warn-item-bg-high: rgba(217,119,6,0.2);
@@ -968,15 +968,15 @@
     <div style="display: flex; gap: 12px; margin-bottom: 12px;">
       <div style="flex: 1; background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 13px 15px;">
         <div style="color: var(--accent2); font-weight: 700; font-size: 14px; margin-bottom: 6px;">① FROM … AS &lt;name&gt;</div>
-        <div style="color: #94a3b8; font-size: 15px; line-height: 1.6;">각 Stage에 이름을 붙여 구분합니다. 하나의 Dockerfile에 <code>FROM</code>이 여러 번 등장할 수 있습니다.</div>
+        <div style="color: var(--text-muted); font-size: 15px; line-height: 1.6;">각 Stage에 이름을 붙여 구분합니다. 하나의 Dockerfile에 <code>FROM</code>이 여러 번 등장할 수 있습니다.</div>
       </div>
       <div style="flex: 1; background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 13px 15px;">
         <div style="color: var(--accent2); font-weight: 700; font-size: 14px; margin-bottom: 6px;">② COPY --from=&lt;name&gt;</div>
-        <div style="color: #94a3b8; font-size: 15px; line-height: 1.6;">이전 Stage의 파일시스템에서 필요한 파일만 선택적으로 복사합니다. 나머지는 최종 이미지에 포함되지 않습니다.</div>
+        <div style="color: var(--text-muted); font-size: 15px; line-height: 1.6;">이전 Stage의 파일시스템에서 필요한 파일만 선택적으로 복사합니다. 나머지는 최종 이미지에 포함되지 않습니다.</div>
       </div>
       <div style="flex: 1; background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 13px 15px;">
         <div style="color: var(--accent2); font-weight: 700; font-size: 14px; margin-bottom: 6px;">③ 마지막 FROM이 최종</div>
-        <div style="color: #94a3b8; font-size: 15px; line-height: 1.6;">가장 마지막 <code>FROM</code> 구문의 Stage만 실제 배포 이미지로 생성됩니다. 앞선 Stage는 중간 작업 공간입니다.</div>
+        <div style="color: var(--text-muted); font-size: 15px; line-height: 1.6;">가장 마지막 <code>FROM</code> 구문의 Stage만 실제 배포 이미지로 생성됩니다. 앞선 Stage는 중간 작업 공간입니다.</div>
       </div>
     </div>
 

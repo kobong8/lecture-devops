@@ -1253,7 +1253,7 @@
 
 
             <details class="highlight-box" style="cursor: pointer;">
-                <summary style="font-size: 20px; font-weight: bold; color: #667eea; margin-bottom: 10px;">💡 핵심 컴포넌트 (직접구현할 경우)</summary>
+                <summary style="font-size: 20px; font-weight: bold; color:var(--accent); margin-bottom: 10px;">💡 핵심 컴포넌트 (직접구현할 경우)</summary>
                 <h3>Control Plane (마스터 노드)</h3>
                 <ul>
                     <li><strong>API Server:</strong> 모든 요청의 진입점, kubectl과 통신하는 인터페이스</li>
@@ -1945,40 +1945,40 @@ curl http://myapp-service.default.svc.cluster.local:80</div>
             <p>사용자의 요청이 어떤 과정을 거쳐 최종 애플리케이션까지 도달하는지 살펴봅니다.</p>
 
             <div style="display:flex; flex-direction:column; align-items:center; gap:6px; margin:20px 0;">
-                <div style="display:flex; align-items:center; gap:12px; background:#e3f2fd; border-radius:12px; padding:14px 24px; border:2px solid #2196F3; width:90%; max-width:500px;">
+                <div style="display:flex; align-items:center; gap:12px; background:#e3f2fd; color:#17233e; border-radius:12px; padding:14px 24px; border:2px solid #2196F3; width:90%; max-width:500px;">
                     <span style="font-size:28px;">👤</span>
                     <div><strong style="color:#1565c0;">사용자</strong><br><span style="font-size:13px; color:#555;">https://myapp.example.com/api 요청</span></div>
                 </div>
-                <div style="font-size:24px; color:#667eea;">▼</div>
-                <div style="display:flex; align-items:center; gap:12px; background:#fce4ec; border-radius:12px; padding:14px 24px; border:2px solid #e91e63; width:90%; max-width:500px;">
+                <div style="font-size:24px; color:var(--accent);">▼</div>
+                <div style="display:flex; align-items:center; gap:12px; background:#fce4ec; color:#17233e; border-radius:12px; padding:14px 24px; border:2px solid #e91e63; width:90%; max-width:500px;">
                     <span style="font-size:28px;">🌐</span>
                     <div><strong style="color:#880e4f;">Ingress Controller</strong><br><span style="font-size:13px; color:#555;">SSL/TLS 처리 · 도메인/경로 기반 라우팅</span></div>
                 </div>
-                <div style="display:flex; gap:40px; font-size:14px; color:#667eea; font-weight:bold;">
+                <div style="display:flex; gap:40px; font-size:14px; color:var(--accent); font-weight:bold;">
                     <span>▼ /</span>
                     <span>▼ /api</span>
                 </div>
                 <div style="display:flex; gap:16px; width:90%; max-width:500px;">
-                    <div style="flex:1; background:#e8f5e9; border-radius:12px; padding:12px 16px; border:2px solid #4caf50; text-align:center;">
+                    <div style="flex:1; background:#e8f5e9; color:#17233e; border-radius:12px; padding:12px 16px; border:2px solid #4caf50; text-align:center;">
                         <span style="font-size:22px;">📦</span><br>
                         <strong style="color:#2e7d32;">Service A</strong><br>
                         <span style="font-size:12px; color:#555;">frontend · port:80</span>
                     </div>
-                    <div style="flex:1; background:#fff3e0; border-radius:12px; padding:12px 16px; border:2px solid #ff9800; text-align:center;">
+                    <div style="flex:1; background:#fff3e0; color:#17233e; border-radius:12px; padding:12px 16px; border:2px solid #ff9800; text-align:center;">
                         <span style="font-size:22px;">📦</span><br>
-                        <strong style="color:#e65100;">Service B</strong><br>
+                        <strong style="color:#a34100;">Service B</strong><br>
                         <span style="font-size:12px; color:#555;">api · port:8080</span>
                     </div>
                 </div>
-                <div style="display:flex; gap:40px; font-size:14px; color:#667eea; font-weight:bold;">
+                <div style="display:flex; gap:40px; font-size:14px; color:var(--accent); font-weight:bold;">
                     <span>▼ 로드밸런싱</span>
                     <span>▼ 로드밸런싱</span>
                 </div>
                 <div style="display:flex; gap:16px; width:90%; max-width:500px;">
-                    <div style="flex:1; background:#f3e5f5; border-radius:12px; padding:12px 16px; border:2px solid #9c27b0; text-align:center;">
+                    <div style="flex:1; background:#f3e5f5; color:#17233e; border-radius:12px; padding:12px 16px; border:2px solid #9c27b0; text-align:center;">
                         <span style="font-size:14px;">🟢 Pod 1 · 🟢 Pod 2 · 🟢 Pod 3</span>
                     </div>
-                    <div style="flex:1; background:#f3e5f5; border-radius:12px; padding:12px 16px; border:2px solid #9c27b0; text-align:center;">
+                    <div style="flex:1; background:#f3e5f5; color:#17233e; border-radius:12px; padding:12px 16px; border:2px solid #9c27b0; text-align:center;">
                         <span style="font-size:14px;">🟢 Pod 1 · 🟢 Pod 2 · 🟢 Pod 3</span>
                     </div>
                 </div>

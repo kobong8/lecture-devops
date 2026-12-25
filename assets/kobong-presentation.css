@@ -2,7 +2,8 @@
    Keep subject diagrams, code examples and modal markup intact. */
 :root,html.light {
   --sidebar-w:264px; --bg:#edf1f8; --sidebar-bg:#111a30;
-  --accent:#5265de; --accent2:#087f80; --accent3:#8665bb;
+  --accent:#384bb7; --accent2:#006668; --accent3:#704699;
+  --positive:#166638; --negative:#aa2236;
   --text:#17233e; --text-muted:#52627c; --border:#d9e0ef;
   --card-bg:#fff; --card-hover-bg:#f8faff; --toc-hover:#24304b; --toc-active:#5265de;
   --stat-bg:#e5eafa; --bar-track:#d9e0ef; --kbd-bg:#e5eafa; --nav-bg:#fff;
@@ -13,7 +14,7 @@
 html:not(.light) {
   --bg:#111a2c; --text:#edf2ff; --text-muted:#aebcd4; --border:#35425e;
   --card-bg:#1b2941; --card-hover-bg:#253650; --accent:#a7b3ff; --accent2:#78d6c8;
-  --accent3:#c6aff4; --stat-bg:#263650; --bar-track:#35425e; --kbd-bg:#263650;
+  --positive:#77e1a1; --negative:#ff9da8; --accent3:#c6aff4; --stat-bg:#263650; --bar-track:#35425e; --kbd-bg:#263650;
   --nav-bg:#1b2941; --highlight-bg:#263650; --table-header:#263650;
   --table-row-alt:#17253b; --table-border:#35425e;
 }
@@ -49,9 +50,8 @@ button,select,input {font:inherit} :focus-visible {outline:3px solid var(--accen
 .tool-card h4 {font-size:21px;color:var(--text);line-height:1.5}.tool-card p {font-size:14px;color:var(--text-muted)}
 .highlight-box,.info-box {border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;background:var(--highlight-bg)}
 /* Only a concluding, top-level callout becomes a takeaway; preserve its text. */
-.slide>.kobong-takeaway {margin-top:24px;padding:20px 24px;background:linear-gradient(115deg,#17233e,#26365a);color:#f0f4ff;border-color:#5265de}
+.slide>.kobong-takeaway {margin-top:24px;padding:20px 24px;background:linear-gradient(115deg,#17233e,#26365a)!important;color:#f0f4ff;border-color:#5265de}
 .kobong-takeaway::before {content:'KEY TAKEAWAY';display:block;font:10px Consolas,monospace;letter-spacing:1.5px;color:#b5c2ff;margin-bottom:10px}
-.kobong-takeaway p,.kobong-takeaway strong,.kobong-takeaway h3,.kobong-takeaway .keyword {color:#f0f4ff!important;background:transparent}
 .code-block {background:var(--code-bg);color:var(--code-text);border-radius:8px;border-color:#354462;overflow-x:auto}
 .code-lang-tag {background:#35487b;border-color:#35487b;border-radius:7px 0 5px 0}.copy-btn,html.light .copy-btn {background:#283952;color:#e7eefb;border-color:#52627c}
 .kobong-table-wrap {max-width:100%;overflow-x:auto;margin:18px 0}.kobong-table-wrap table {margin:0;width:100%}
@@ -82,3 +82,25 @@ html.light .slide table tr:hover td {background:#e9edfa}
   .slide-home .eyebrow {font-size:10px;letter-spacing:.6px}.slide-home p.subtitle {font-size:15px}.kobong-focused #main {padding-top:116px}
 }
 @media(prefers-reduced-motion:reduce) {*,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Fixed dark surfaces need their own foreground palette, even in light mode. */
+.code-block, .json-example, .slide > .kobong-takeaway {
+  --text:#f0f4ff; --text-muted:#bdcbe1;
+  --accent:#b5c2ff; --accent2:#78d6c8; --accent3:#dfbaff;
+  --positive:#77e1a1; --negative:#ff9da8;
+}
+.code-block :is(.code-comment,.c-comment) {color:#aebfd8}
+.slide > .kobong-takeaway {
+  --table-header:#35486b; --table-row-alt:#293b5b; --table-border:#637698;
+  --highlight-bg:#26365a; --card-bg:#26365a; --stat-bg:#26365a;
+}
+#main .kobong-takeaway :is(p,li,strong,h3,h4,code,kbd,td,th) {color:var(--text)}
+html.light #main .kobong-takeaway tr:hover td {background:#35486b}
+.slide > .kobong-takeaway :is(code,kbd,.keyword) {background:#35486b}
+.slide a:not([class]) {color:var(--accent)}
+#sidebar .toc-text {color:var(--text-muted)}
+#sidebar .toc-item:is(.active,:hover) .toc-text {color:white}
+.slide .home-btn {color:var(--accent)}
+.menu-toggle {color:#eef2ff;background:#111a30}
+.toggle-thumb {color:#17233e}
+.portal .shortcut-key {color:var(--bg)}

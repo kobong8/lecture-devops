@@ -21,3 +21,4 @@
   #lecture-search {padding:18px;max-height:90dvh;gap:12px}.search-controls {flex-wrap:wrap}.search-controls label:first-child {width:100%}.search-query {flex-basis:65%}
   .portal .nav-controls {gap:6px}.portal .top-bar {gap:8px}.portal .ops-brand {font-size:10px}
 }
+.search-controls input::placeholder {color:var(--text-muted);opacity:1}
